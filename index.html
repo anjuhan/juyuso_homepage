@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주유소 ♡ POCKET</title>
+<meta name="description" content="주한유리소중해♡, 두 사람의 작은 도트 월드">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+<header class="masthead">
+  <a href="#home" class="brand" aria-label="주유소 홈"><span class="pixel-heart">♥</span><span>JUYU<span class="brand-pink">SO</span><small>POCKET WORLD</small></span></a>
+  <div class="header-right"><span class="edition">PERSONAL FAN HOME</span><button class="sound" id="sound" type="button" aria-pressed="false">♪ <span>OFF</span></button></div>
+</header>
+<div class="layout">
+<main class="device" aria-label="주유소 휴대용 게임기">
+<div class="device-top"><span><i class="power-led"></i> POWER</span><span class="device-logo">JUYU<span>♡</span>POCKET</span><button class="power-switch" id="power" aria-label="게임기 전원" aria-pressed="true"><span></span></button></div>
+<div class="bezel">
+  <div class="bezel-top"><span>DOT MATRIX · COLOR DISPLAY</span><div class="battery" aria-label="전원 켜짐"><span></span></div></div>
+  <div class="screen" id="screen">
+    <div id="screenContent">
+      <nav class="screen-nav" id="mainNav" aria-label="게임 메뉴"></nav>
+      <div id="content" class="screen-content" tabindex="-1"></div>
+    </div>
+    <div class="off-screen" id="offScreen" hidden><span>♡</span><p>POWER OFF</p><button id="wake">전원 켜기</button></div>
+  </div>
+  <div class="bezel-bottom"><i></i><i></i><i></i><span>COLOR&nbsp; ♡</span></div>
+</div>
+<div class="controls">
+  <div class="dpad" aria-label="메뉴 방향키"><button class="up" data-direction="-1" aria-label="이전 메뉴">▲</button><button class="left" data-direction="-1" aria-label="이전 메뉴">◀</button><span class="d-center"></span><button class="right" data-direction="1" aria-label="다음 메뉴">▶</button><button class="down" data-direction="1" aria-label="다음 메뉴">▼</button></div>
+  <div class="small-controls"><button id="selectBtn">SELECT</button><button id="startBtn">START</button><span>♥ MADE FOR TWO ♥</span></div>
+  <div class="ab"><div><button id="bBtn" class="button-b" aria-label="B 홈으로">B</button><span>BACK</span></div><div><button id="aBtn" class="button-a" aria-label="A 선택">A</button><span>ENTER</span></div></div>
+</div>
+</main>
+<aside class="side">
+  <section class="side-card calendar-card">
+    <div class="side-label"><span class="tiny-heart">♥</span> ANNIVERSARY</div>
+    <div class="date-counter"><span>D+</span><strong id="counter">—</strong></div><p>2025.10.28부터 함께 ♡</p>
+    <div class="duo"><img src="assets/2742-thumb.webp" alt="주한 호랑이"><span>♥</span><img src="assets/2741-thumb.webp" alt="유리 흑호"></div>
+  </section>
+  <section class="side-card cartridges"><div class="side-label">▣ INSERT CARTRIDGE</div><div id="cartridges" class="cart-list"></div></section>
+  <section class="side-card save-card"><div class="side-label">▣ MEMORY CARD</div><p>수집한 추억 <strong id="collectedCount">0 / 68</strong></p><div class="meter"><span id="collectionMeter"></span></div><button class="text-button" data-go="gallery">앨범 열기</button></section>
+</aside>
+</div>
+<footer><span>주한유리소중해♡</span><span>FAN PROJECT · SINCE 2025.10.28</span><button data-go="credits" class="footer-link">CREDITS</button></footer>
+</div>
+<dialog id="artDialog"><div class="dialog-head"><strong id="dialogTitle"></strong><button id="closeDialog" aria-label="닫기">×</button></div><div class="art-preview"><img id="dialogImage" alt=""></div><div class="dialog-detail"><button id="prevArt" aria-label="이전 그림">◀</button><p id="dialogCaption"></p><button id="nextArt" aria-label="다음 그림">▶</button></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
