@@ -68,12 +68,12 @@ function showArt(){
   preview.scrollTop=0;
 }
 function cycleArt(dir){artIndex=(artIndex+dir+dialogIds.length)%dialogIds.length;showArt()}
-const CATCH_ART=[2741,2742,2773,2774,2778,2782,2798,2799,2803,2970];
+const CATCH_ART=[2745,2748,2750,2759,2761,2772,2775,2776,2777,2778,2782,2797,2803,2806,2807,2808,3027];
 const catchPreloads=[];
 function preloadCatchArt(){if(catchPreloads.length)return;for(const id of CATCH_ART){const image=new Image();image.src=img(id,true);catchPreloads.push(image)}}
 function nextCatchArt(r){if(!r.catchDeck?.length){r.catchDeck=shuffled(CATCH_ART);if(r.catchDeck.at(-1)===r.catchPic&&r.catchDeck.length>1)[r.catchDeck[0],r.catchDeck[r.catchDeck.length-1]]=[r.catchDeck.at(-1),r.catchDeck[0]]}r.catchPic=r.catchDeck.pop();return r.catchPic}
 const gameCards=[
-['catch',2782,'호랑이를 잡아라!','20초 동안 나타나는 주한·유리를 터치!',20],
+['catch',2782,'호랑이를 잡아라!','20초 동안 나타나는 주유소 한 쌍을 터치!',20],
 ['basket',2776,'주한이의 농구교실','움직이는 바가 분홍 구간에 올 때 슛!',25],
 ['donut',2743,'도넛 타임어택','제한 시간 안에 주문과 같은 도넛을 선택!',25]
 ];
@@ -178,7 +178,7 @@ function startGame(id){
   if(id==='catch')preloadCatchArt();
   const card=gameCards.find(c=>c[0]===id);if(!card){game='menu';games();return}
   arcade=null;
-  const instructions={catch:'9칸 중 호랑이가 나타난 곳을 빠르게 터치하세요. 점점 빨라져요!',basket:'분홍색 구간에 커서가 닿을 때 슛을 누르세요. 성공할수록 속도가 빨라져요!',donut:'주문에 적힌 도넛을 빠르게 선택하세요. 다음 손님은 더 빨리 와요!'};
+  const instructions={catch:'9칸 중 주한이와 유리가 함께 나타난 칸을 빠르게 터치하세요. 점점 빨라져요!',basket:'분홍색 구간에 커서가 닿을 때 슛을 누르세요. 성공할수록 속도가 빨라져요!',donut:'주문에 적힌 도넛을 빠르게 선택하세요. 다음 손님은 더 빨리 와요!'};
   content.innerHTML=gameTop(card[2])+'<div class="arcade-ready"><img src="'+img(card[1],true)+'" alt=""><h3>READY?</h3><p>'+instructions[id]+'</p><div class="ready-rules"><span>제한 '+card[4]+'초</span><span>실수 3회 종료</span><span>BEST '+(bestScores[id]||0)+'</span></div>'+button('START!','pink','data-arc-start="'+id+'"')+'</div></div>';
 }
 const SNACKS=[
@@ -381,7 +381,7 @@ function nextArcadeRound(now){
     r.roundLength=Math.max(650,2300-level*110);
     let n=Math.floor(Math.random()*9);if(n===r.target)n=(n+1+Math.floor(Math.random()*8))%9;r.target=n;
     const pic=nextCatchArt(r);
-    $('#arcField').innerHTML='<div class="catch-grid" aria-label="호랑이 찾기">'+Array.from({length:9},(_,i)=>'<button class="catch-cell '+(i===n?'catch-target':'')+'" data-arc="'+i+'" aria-label="'+(i===n?'호랑이':'빈 칸')+' '+(i+1)+'">'+(i===n?'<img src="'+img(pic,true)+'" alt="">':'<span aria-hidden="true">·</span>')+'</button>').join('')+'</div>';
+    $('#arcField').innerHTML='<div class="catch-grid" aria-label="주유소 한 쌍 찾기">'+Array.from({length:9},(_,i)=>'<button class="catch-cell '+(i===n?'catch-target':'')+'" data-arc="'+i+'" aria-label="'+(i===n?'주유소 한 쌍':'빈 칸')+' '+(i+1)+'">'+(i===n?'<img src="'+img(pic,true)+'" alt="">':'<span aria-hidden="true">·</span>')+'</button>').join('')+'</div>';
   }else if(r.id==='basket'){
     r.roundLength=Math.max(3000,5000-level*110);r.width=Math.max(13,25-level*.8);r.left=12+Math.random()*(76-r.width);r.speed=0.055+level*.005;
     $('#arcField').innerHTML='<div class="basket-arc-art court-motion"><span class="court-line"></span><img src="'+img(2760,true)+'" alt="농구 유니폼을 입은 주한과 유리"><div class="court-hoop" aria-hidden="true"><i></i><b></b><em></em></div><span class="court-ball" id="courtBall" aria-hidden="true">🏀</span></div><div class="basket-target arcade-basket"><div class="zone" style="left:'+r.left+'%;width:'+r.width+'%"></div><div class="cursor" id="arcCursor"></div></div><button class="pixel-btn pink shoot-button" data-arc="shoot">슛! / A</button>';
