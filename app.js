@@ -19,12 +19,12 @@ function updateCount(){const n=collected.size;$('#collectedCount').textContent=n
 function collect(id,quiet=false){if(collected.has(id))return false;collected.add(id);write('collection',[...collected]);updateCount();if(!quiet)toast('♥ 새로운 추억을 수집했어요!');return true}
 function reward(){let choices=art.filter(a=>!collected.has(a.id));if(!choices.length){toast('이미 모든 추억을 수집했어요!');return}const a=choices[Math.floor(Math.random()*choices.length)];collect(a.id,true);beep('win');toast('새로운 추억: '+a.title);openArt(a.id,art.map(a=>a.id))}
 function syncNav(){ $('#mainNav').innerHTML=nav.map(([id,icon,label],i)=>'<button class="nav-item '+(current===id?'active':'')+(selected===i?' selected':'')+'" data-go="'+id+'" '+(current===id?'aria-current="page"':'')+'><span>'+icon+'</span>'+label+'</button>').join('');$('#cartridges').innerHTML=carts.map(([id,pic,en,ko,color])=>'<button class="cartridge '+(current===id?'active':'')+'" style="--cart:'+color+'" data-go="'+id+'"><span class="cart-icon"><img src="'+img(pic,true)+'" alt=""></span><span><span class="cart-name">'+en+'</span><span class="cart-sub">'+ko+'</span></span></button>').join('')}
-function stopGame(){clearInterval(timer);timer=null;cancelAnimationFrame(animation);animation=0;if(arcade)arcade.running=false;cancelPetDrag();clearTimeout(petReactionTimer)}
+function stopGame(){clearInterval(timer);timer=null;cancelAnimationFrame(animation);animation=0;if(arcade)arcade.running=false;cancelPetDrag();clearTimeout(petReactionTimer);petReactionTimer=0}
 function go(id,hash=true){if(!['home','characters','story','gallery','games','profile','credits'].includes(id))id='home';if(!powered)setPower(true,false);stopGame();current=id;let idx=nav.findIndex(n=>n[0]===id);if(idx>=0)selected=idx;if(id==='games')game='menu';if(hash&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);syncNav();render();beep();if(hash)content.focus({preventScroll:true})}
 function render(){switch(current){case 'home':home();break;case 'characters':characters();break;case 'story':story();break;case 'gallery':gallery();break;case 'games':games();break;case 'profile':profile();break;case 'credits':credits();break}}
 const lines=[['주한이','왔어? 편하게 둘러보고 가.','2751'],['유리','…오빠 말고 나부터 인사해.','2752'],['주한이','농구 한 판 할래?','2742'],['유리','앨범은 소중히 봐 줘.','2741']];
 let lineIndex=0;
-function home(){content.innerHTML='<div class="home-hero"><div class="hero-copy"><div class="label">◆ PRESS START</div><h1>주유소<b>♡</b></h1><p class="subtitle">주한유리소중해 · POCKET WORLD</p><p class="welcome">같은 집, 서로 다른 두 사람.<br>주한이와 유리가 사는 작은 세상에 놀러 와!</p>'+juyusoTags()+'<div class="hero-actions">'+button('게임 시작','','data-go="games"')+button('앨범 보기','secondary','data-go="gallery"')+'</div></div><div><div class="room"><img src="'+img(2746)+'" alt="도트 미니룸에 나란히 서 있는 주한이와 유리"><button class="hotspot h1" data-go="characters" data-character="juhan" aria-label="주한 프로필">♡<span class="hot-label">주한</span></button><button class="hotspot h2" data-go="characters" data-character="yuri" aria-label="유리 프로필">♡<span class="hot-label">유리</span></button><button class="hotspot h3" data-go="story" aria-label="책장, 이야기">▤<span class="hot-label">이야기</span></button><button class="hotspot h4" data-go="gallery" aria-label="액자, 앨범">▧<span class="hot-label">앨범</span></button><button class="hotspot h5" data-go="games" aria-label="별, 미니게임">★<span class="hot-label">미니게임</span></button></div><div class="room-caption">TAP THE ROOM · 방 안을 터치해 봐!</div></div></div><div class="dialogue-strip"><img id="lineImg" src="'+img(lines[lineIndex][2],true)+'" alt=""><p><b id="lineName">'+lines[lineIndex][0]+'</b><span id="lineText">'+lines[lineIndex][1]+'</span></p><button data-action="next-line" aria-label="다음 대사">▶</button></div>'}
+function home(){content.innerHTML=homePetPanel()+'<div class="home-hero"><div class="hero-copy"><div class="label">◆ PRESS START</div><h1>주유소<b>♡</b></h1><p class="subtitle">주한유리소중해 · POCKET WORLD</p><p class="welcome">같은 집, 서로 다른 두 사람.<br>주한이와 유리가 사는 작은 세상에 놀러 와!</p>'+juyusoTags()+'<div class="hero-actions">'+button('게임 시작','','data-go="games"')+button('앨범 보기','secondary','data-go="gallery"')+'</div></div><div><div class="room"><img src="'+img(2746)+'" alt="도트 미니룸에 나란히 서 있는 주한이와 유리"><button class="hotspot h1" data-go="characters" data-character="juhan" aria-label="주한 프로필">♡<span class="hot-label">주한</span></button><button class="hotspot h2" data-go="characters" data-character="yuri" aria-label="유리 프로필">♡<span class="hot-label">유리</span></button><button class="hotspot h3" data-go="story" aria-label="책장, 이야기">▤<span class="hot-label">이야기</span></button><button class="hotspot h4" data-go="gallery" aria-label="액자, 앨범">▧<span class="hot-label">앨범</span></button><button class="hotspot h5" data-go="games" aria-label="별, 미니게임">★<span class="hot-label">미니게임</span></button></div><div class="room-caption">TAP THE ROOM · 방 안을 터치해 봐!</div></div></div><div class="dialogue-strip"><img id="lineImg" src="'+img(lines[lineIndex][2],true)+'" alt=""><p><b id="lineName">'+lines[lineIndex][0]+'</b><span id="lineText">'+lines[lineIndex][1]+'</span></p><button data-action="next-line" aria-label="다음 대사">▶</button></div>';initPetSprites()}
 function characters(){content.innerHTML=section('캐릭터 도감','CHARACTER DATA')+'<div class="profile-grid"><article class="profile-panel" id="juhan"><div class="portrait"><img src="'+img(2768)+'" alt="안주한"></div><div class="name-en">AN JUHAN</div><h3>안주한</h3><div class="tags"><span class="tag">체육교사</span><span class="tag">호랑이</span><span class="tag">벽안</span></div><p>더티블론드와 푸른 눈. 농구를 좋아했지만 한때 꿈을 놓았던 사람. 지금은 체육교사로 살아가며 유리와 일상을 함께한다.</p></article><article class="profile-panel yuri" id="yuri"><div class="portrait"><img src="'+img(2769)+'" alt="한유리"></div><div class="name-en">HAN YURI</div><h3>한유리</h3><div class="tags"><span class="tag">대학생</span><span class="tag">흑호</span><span class="tag">쿨데레</span></div><p>한쪽 눈을 덮는 긴 앞머리와 푸른 눈. 까칠하고 무심한 듯하지만 소중한 사람에게는 자기만의 방식으로 마음을 표현한다.</p></article></div><div class="relationship"><img src="'+img(2740,true)+'" alt="나란히 바라보는 두 사람"><div><h3>주한유리소중해♡</h3><p>재혼 가정에서 만난 의붓남매. 유리가 주한을, 주한이 유리를 구원하고, 끝내 서로의 상처를 함께 봉합하는 삼단구원의 이야기.</p>'+juyusoTags()+'</div></div>'+yuriPrompt()}
 const MAIN_CHAPTERS=[
 ['PROLOGUE','두 사람의 처음','농구의 재능에 한계를 느낀 주한은 꿈을 놓고 방 안에 틀어박혔다. 부모의 재혼으로 새 가족이 된 유리가 그런 주한의 세계에 들어온다. 처음 만났을 때 유리는 열두 살, 주한은 열여덟 살이었다.',2740],
@@ -62,15 +62,74 @@ const gameCards=[
 ];
 let coins=Math.max(0,Number(read('arcadeCoins',5))||0);
 let bestScores=read('arcadeBest',{})||{};
-let petStats=read('petStats',{juhan:Math.min(100,Number(read('petLove',0))||0),yuri:0})||{juhan:0,yuri:0};
-function savePets(){write('petStats',petStats);write('arcadeCoins',coins)}
+const PET_IDS=['juhan','yuri'], HOUR=3600000, PET_LEVELS=[{need:0,title:'첫 만남',art:[2791,2792]},{need:40,title:'마음 열기',art:[2751,2752]},{need:100,title:'평생 단짝',art:[2763,2764]}];
+const PET_METERS=[['satiety','🍚','포만감'],['mood','♡','기분'],['clean','✦','청결']];
+const petClamp=(n,min=0,max=100)=>Math.max(min,Math.min(max,n));
+const petNumber=(n,fallback)=>Number.isFinite(n)?n:fallback;
+const legacyPetStats=read('petStats',{juhan:Number(read('petLove',0))||0,yuri:0})||{};
+const storedPetWorld=read('petWorldV2',{})||{};
+function makePet(id,now=Date.now()){
+  const old=storedPetWorld[id]||{};
+  return {bond:Math.round(petClamp(petNumber(old.bond,petNumber(legacyPetStats[id],0)))),satiety:petClamp(petNumber(old.satiety,80)),mood:petClamp(petNumber(old.mood,85)),clean:petClamp(petNumber(old.clean,90)),mess:Math.floor(petClamp(petNumber(old.mess,0),0,3)),lastSeen:Math.min(now,petNumber(old.lastSeen,now)),sleepUntil:Math.max(0,Math.min(now+6*HOUR,petNumber(old.sleepUntil,0))),nextMessAt:petNumber(old.nextMessAt,now+4*HOUR),claimedLevel:Math.floor(petClamp(petNumber(old.claimedLevel,1),1,3))};
+}
+let petWorld=Object.fromEntries(PET_IDS.map(id=>[id,makePet(id)]));
+function petLevel(p){return p.bond>=100?3:p.bond>=40?2:1}
+function petArt(id){return PET_LEVELS[petLevel(petWorld[id])-1].art[PET_IDS.indexOf(id)]}
+function petName(id){return id==='juhan'?'주한':'유리'}
+function isPetAsleep(p,now=Date.now()){return p.sleepUntil>now}
+function advancePets(now=Date.now()){
+  for(const id of PET_IDS){
+    const p=petWorld[id],last=Math.min(now,p.lastSeen);
+    const asleep=Math.max(0,Math.min(now,p.sleepUntil)-last)/HOUR;
+    const awake=Math.max(0,(now-last)/HOUR-asleep);
+    p.satiety=petClamp(p.satiety-7*awake-3*asleep);
+    p.mood=petClamp(petClamp(p.mood+8*asleep)-4*awake);
+    p.clean=petClamp(p.clean-5*awake-2*asleep);
+    if(now>=p.nextMessAt){const events=1+Math.floor((now-p.nextMessAt)/(4*HOUR)),added=Math.min(3-p.mess,events);p.mess+=added;p.clean=petClamp(p.clean-8*added);p.nextMessAt+=events*4*HOUR}
+    if(p.sleepUntil<=now)p.sleepUntil=0;
+    p.lastSeen=now;
+  }
+}
+function savePets(){write('petWorldV2',petWorld);write('petStats',Object.fromEntries(PET_IDS.map(id=>[id,petWorld[id].bond])));write('arcadeCoins',coins)}
+function petNeed(id){
+  const p=petWorld[id],j=id==='juhan';
+  if(isPetAsleep(p))return {bubble:'Zzz…',home:'쿨쿨 자는 중',kind:'sleep'};
+  if(p.satiety<30)return {bubble:j?'배고프다아!':'…배고파.',home:'배고파! 밥 줘 ♡',kind:'needy'};
+  if(p.mess||p.clean<30)return {bubble:j?'방 좀 치워 줘!':'…청소해 줘.',home:p.mess?'응가를 치워 줘!':'방이 지저분해!',kind:'needy'};
+  if(p.mood<35)return {bubble:j?'보고 싶었어…':'…왜 이제 와.',home:'쓰다듬어 줘…',kind:'needy'};
+  if(p.bond>=100)return {bubble:j?'우리 평생 단짝!':'…가지 마. ♡',home:j?'오늘도 같이 놀자!':'…옆에 있어. ♡',kind:'happy'};
+  if(p.bond>=40)return {bubble:j?'기다렸어!':'…좋아. ♡',home:j?'꼬리 살랑살랑 ♡':'몰래 기다렸어 ♡',kind:'happy'};
+  return {bubble:j?'어서 와!':'…왔어?',home:j?'안녕! 놀아 줄래?':'…안녕.',kind:'normal'};
+}
+function spriteMarkup(id,extra=''){return '<span class="pocket-sprite '+extra+'" data-sprite-id="'+id+'"><img draggable="false" src="'+img(id,true)+'" alt=""><canvas width="72" height="80" aria-hidden="true" hidden></canvas></span>'}
+function drawPetSprite(el){
+  const picture=el.querySelector('img'),canvas=el.querySelector('canvas');
+  if(!picture.complete||!picture.naturalWidth)return;
+  try{const ctx=canvas.getContext('2d');if(!ctx)return;const w=canvas.width,h=canvas.height,scale=Math.min(w/picture.naturalWidth,h/picture.naturalHeight),dw=Math.max(1,Math.round(picture.naturalWidth*scale)),dh=Math.max(1,Math.round(picture.naturalHeight*scale));ctx.clearRect(0,0,w,h);ctx.imageSmoothingEnabled=true;ctx.drawImage(picture,Math.round((w-dw)/2),h-dh,dw,dh);picture.hidden=true;canvas.hidden=false}catch{}
+}
+function initPetSprites(){ $$('.pocket-sprite').forEach(el=>{if(!el.dataset.spriteBound){el.dataset.spriteBound='1';el.querySelector('img').addEventListener('load',()=>drawPetSprite(el))}drawPetSprite(el)}) }
+function changePetSprite(el,id){if(!el||el.dataset.spriteId===String(id))return;el.dataset.spriteId=id;el.querySelector('canvas').hidden=true;const picture=el.querySelector('img');picture.hidden=false;picture.src=img(id,true);drawPetSprite(el)}
+function meterMarkup(id,prefix,mini=false){
+  const p=petWorld[id];
+  return PET_METERS.map(([key,icon,label])=>'<span class="care-meter '+key+(p[key]<35?' low':'')+'" id="'+prefix+'-'+id+'-'+key+'"><span class="care-meter-label" aria-hidden="true">'+icon+(mini?'':' '+label)+'</span><span class="care-track" role="meter" aria-label="'+label+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(p[key])+'"><i style="width:'+p[key]+'%"></i></span><small>'+Math.round(p[key])+'</small></span>').join('');
+}
+function updateCareMeters(id,prefix){const p=petWorld[id];for(const [key] of PET_METERS){const el=$('#'+prefix+'-'+id+'-'+key);if(!el)continue;el.classList.toggle('low',p[key]<35);el.querySelector('i').style.width=p[key]+'%';el.querySelector('small').textContent=Math.round(p[key]);el.querySelector('.care-track').setAttribute('aria-valuenow',String(Math.round(p[key])))}}
+function homePetPanel(){
+  advancePets();savePets();
+  return '<section class="home-pets"><div class="home-pets-title"><strong>호랑이 포켓 ♡</strong><small>터치해서 돌봐 주기</small></div><div class="home-pet-grid">'+PET_IDS.map(id=>{const p=petWorld[id],n=petNeed(id);return '<button class="home-pet-card '+id+' '+n.kind+'" id="homePet-'+id+'" data-home-pet="'+id+'"><span class="home-pet-name"><b>'+petName(id)+'</b><small class="home-pet-level">LV.'+petLevel(p)+'</small></span><span class="home-pet-scene">'+spriteMarkup(petArt(id))+'<span class="home-pet-call">'+n.home+'</span></span><span class="home-pet-meters">'+meterMarkup(id,'homeCare',true)+'</span></button>'}).join('')+'</div></section>';
+}
+function refreshHomePets(){
+  for(const id of PET_IDS){const el=$('#homePet-'+id);if(!el)continue;const n=petNeed(id);el.classList.remove('sleep','happy','normal','needy');el.classList.add(n.kind);el.querySelector('.home-pet-level').textContent='LV.'+petLevel(petWorld[id]);el.querySelector('.home-pet-call').textContent=n.home;changePetSprite(el.querySelector('.pocket-sprite'),petArt(id));updateCareMeters(id,'homeCare')}
+}
+function tickPets(){advancePets();savePets();refreshHomePets();if(activePet())petRefresh()}
+
 function games(){
   content.innerHTML=section('게임 센터','POCKET ARCADE')+
   '<div class="arcade-wallet"><span>♥ POCKET CARE</span><b>간식 코인 '+coins+'개</b></div>'+
   '<button class="pet-launch" data-game="pet"><div class="pet-duo"><img src="'+img(2791,true)+'" alt="주한 호랑이"><img src="'+img(2792,true)+'" alt="유리 흑호"></div><div><h3>호랑이 포켓</h3><p>게임으로 코인을 모아 두 호랑이를 직접 쓰다듬고 간식을 주세요♡</p></div><span aria-hidden="true">▶</span></button>'+
   '<div class="game-grid arcade-grid">'+gameCards.map(([id,pic,title,desc,seconds])=>'<button class="game-card arcade-card" data-game="'+id+'"><img src="'+img(pic,true)+'" alt=""><div class="arcade-card-title"><h3>'+title+'</h3><span>'+seconds+'s</span></div><p>'+desc+'</p><div class="game-record">BEST '+(bestScores[id]||0)+' <span>▶</span></div></button>').join('')+
   '<button class="game-card arcade-card" data-game="draw"><img src="'+img(2756,true)+'" alt=""><h3>추억 뽑기</h3><p>아직 못 모은 일러스트를 수집해 봐!</p><div class="game-record">MEMORY '+collected.size+' / '+art.length+' <span>▶</span></div></button></div>'+
-  '<p class="caption-note">최고 기록·코인·애정도는 이 브라우저에 저장돼요.</p>';
+  '<p class="caption-note">최고 기록·코인·호랑이 상태는 이 브라우저에 저장돼요.</p>';
 }
 function gameTop(title){return section('게임 센터','POCKET ARCADE')+'<div class="game-view"><div class="game-top"><h3>'+title+'</h3>'+button('게임 목록','secondary','data-action="game-menu"')+'</div>'}
 function startGame(id){
@@ -83,9 +142,10 @@ function startGame(id){
   content.innerHTML=gameTop(card[2])+'<div class="arcade-ready"><img src="'+img(card[1],true)+'" alt=""><h3>READY?</h3><p>'+instructions[id]+'</p><div class="ready-rules"><span>제한 '+card[4]+'초</span><span>실수 3회 종료</span><span>BEST '+(bestScores[id]||0)+'</span></div>'+button('START!','pink','data-arc-start="'+id+'"')+'</div></div>';
 }
 const SNACKS=[
-  {id:'cookie',icon:'🍪',name:'쿠키',cost:3,love:24},
-  {id:'berry',icon:'🍓',name:'딸기',cost:2,love:16},
-  {id:'donut',icon:'🍩',name:'도넛',cost:4,love:32}
+  {id:'rice',icon:'🍚',name:'기본밥',cost:0,love:2,food:25,mood:3},
+  {id:'cookie',icon:'🍪',name:'쿠키',cost:3,love:24,food:30,mood:9},
+  {id:'berry',icon:'🍓',name:'딸기',cost:2,love:16,food:22,mood:7},
+  {id:'donut',icon:'🍩',name:'도넛',cost:4,love:32,food:40,mood:12}
 ];
 let selectedSnack=null, petLastTouch=-Infinity, petReactionTimer=0, petDrag=null;
 const petReactions={
@@ -100,27 +160,59 @@ const petReactions={
 };
 function activePet(){return powered&&current==='games'&&game==='pet'&&!!$('#petAvatar')}
 function pet(msg='호랑이를 터치하거나 손가락으로 문질러 보세요!'){
-  cancelPetDrag();clearTimeout(petReactionTimer);selectedSnack=null;petLastTouch=-Infinity;
-  const love=petStats[petCharacter]||0, name=petCharacter==='juhan'?'주한':'유리';
+  cancelPetDrag();clearTimeout(petReactionTimer);petReactionTimer=0;selectedSnack=null;petLastTouch=-Infinity;
+  advancePets();savePets();
+  const p=petWorld[petCharacter],name=petName(petCharacter),level=petLevel(p),need=petNeed(petCharacter);
   content.innerHTML=gameTop('호랑이 포켓')+
   '<div class="arcade-wallet"><span>간식 코인</span><b id="petCoins">'+coins+'개</b></div>'+
-  '<div class="pet-switch">'+['juhan','yuri'].map((id,i)=>'<button class="pet-tab '+(petCharacter===id?'active':'')+'" data-pet="'+id+'" aria-pressed="'+(petCharacter===id)+'"><img src="'+img(i?2792:2791,true)+'" alt=""><b>'+(i?'유리':'주한')+'</b><span id="petLove-'+id+'">♥ '+(petStats[id]||0)+'</span></button>').join('')+'</div>'+
-  '<div class="pet-room '+petCharacter+'" id="petRoom"><div class="pet-wall"><span>♡</span><span>✦</span><span>☆</span></div><span class="pet-room-name">'+name+'의 작은 방</span><div class="pet-bubble" id="petBubble" aria-hidden="true">'+(petCharacter==='juhan'?'어서 와!':'…왔어?')+'</div><div class="pet-floor"></div><div class="pet-shadow"></div>'+
-  '<button type="button" id="petAvatar" class="pet-avatar-action" aria-label="'+name+' 호랑이 쓰다듬기 또는 간식 먹이기"><span class="pet-body" id="petBody"><img draggable="false" src="'+img(petCharacter==='juhan'?2791:2792)+'" alt="'+name+' 호랑이"></span><span class="pet-mouth-marker" aria-hidden="true">♡</span></button><div class="pet-particles" id="petParticles" aria-hidden="true"></div></div>'+
-  '<div class="score-row pet-affection"><span>♥ 애정도</span><span id="petLoveValue">'+love+' / 100</span></div><div class="pet-meter"><span id="petLoveBar" style="width:'+love+'%"></span></div><p class="pet-message" id="petMessage" role="status">'+escapeHTML(msg)+'</p>'+
-  '<div class="pet-pantry"><div class="pet-pantry-head"><b>간식 바구니</b><span>호랑이에게 끌어다 주세요!</span></div><div class="snack-grid">'+SNACKS.map(s=>'<button type="button" class="snack-item" data-snack="'+s.id+'" aria-pressed="false" '+(coins<s.cost||love>=100?'disabled':'')+'><span class="snack-icon">'+s.icon+'</span><b>'+s.name+'</b><small>'+s.cost+'코인</small></button>').join('')+'</div><p class="snack-help" id="snackHelp">간식을 선택한 뒤 호랑이를 터치해도 돼요.</p></div>'+
-  '<div class="game-actions"><button class="pixel-btn secondary" id="petPatButton" type="button">쓰다듬기 ♡</button><button class="pixel-btn pink" data-action="pet-reward" id="petReward" '+(love>=100?'':'hidden')+'>보상 뽑기</button></div></div>';
-  bindPetInteractions();
+  '<div class="pet-switch">'+PET_IDS.map(id=>'<button class="pet-tab '+(petCharacter===id?'active':'')+'" data-pet="'+id+'" aria-pressed="'+(petCharacter===id)+'"><img src="'+img(petArt(id),true)+'" id="petTabArt-'+id+'" alt=""><b>'+petName(id)+'</b><span id="petLove-'+id+'">LV.'+petLevel(petWorld[id])+' ♥ '+petWorld[id].bond+'</span></button>').join('')+'</div>'+
+  '<div class="pet-room '+petCharacter+'" id="petRoom"><div class="pet-wall"><span>♡</span><span>✦</span><span>☆</span></div><span class="pet-room-name">'+name+'의 작은 방</span><div class="pet-bubble" id="petBubble" aria-hidden="true">'+need.bubble+'</div><div class="pet-floor"></div><div class="pet-shadow"></div>'+
+  '<div class="pet-night" aria-hidden="true"><span>☾</span><i>✦</i><b>Z z z</b></div>'+
+  '<button type="button" id="petAvatar" class="pet-avatar-action" aria-label="'+name+' 호랑이 쓰다듬기 또는 간식 먹이기"><span class="pet-body" id="petBody">'+spriteMarkup(petArt(petCharacter))+'</span><span class="pet-mouth-marker" aria-hidden="true">♡</span></button><button class="pet-mess" id="petMess" data-action="pet-clean" aria-label="응가 치우기" hidden>💩</button><div class="pet-particles" id="petParticles" aria-hidden="true"></div></div>'+
+  '<div class="care-dashboard">'+meterMarkup(petCharacter,'roomCare')+'</div>'+
+  '<div class="pet-growth"><div class="score-row pet-affection"><span id="petStage">LV.'+level+' · '+PET_LEVELS[level-1].title+'</span><span id="petLoveValue">♥ '+p.bond+' / 100</span></div><div class="pet-meter"><span id="petLoveBar" style="width:'+p.bond+'%"></span></div><small id="petGrowthNext"></small><button class="pixel-btn pink pet-reward-btn" data-action="pet-reward" id="petReward" hidden>성장 선물 열기 🎁</button></div>'+
+  '<p class="pet-message" id="petMessage" role="status">'+escapeHTML(msg)+'</p>'+
+  '<div class="pet-care-actions"><button class="pixel-btn secondary" id="petPatButton" type="button">♡ 쓰다듬기</button><button class="pixel-btn secondary" data-action="pet-clean" id="petClean">✦ 청소하기</button><button class="pixel-btn secondary" data-action="pet-sleep" id="petSleep" aria-pressed="false">☾ 재우기</button></div>'+
+  '<div class="pet-pantry"><div class="pet-pantry-head"><b>간식 바구니</b><span>호랑이에게 끌어다 주세요!</span></div><div class="snack-grid">'+SNACKS.map(s=>'<button type="button" class="snack-item" data-snack="'+s.id+'" aria-pressed="false"><span class="snack-icon">'+s.icon+'</span><b>'+s.name+'</b><small>'+(s.cost?s.cost+'코인':'무료')+'</small></button>').join('')+'</div><p class="snack-help" id="snackHelp">간식을 선택한 뒤 호랑이를 터치해도 돼요.</p></div>'+
+  '<p class="caption-note pet-persist-note">시간이 지나면 포만감·기분·청결이 변해요. 잠은 최대 6시간. 애정도는 줄어들지 않으며, 오래 못 와도 호랑이는 기다려요. 상태는 이 브라우저에 저장됩니다.</p></div>';
+  initPetSprites();bindPetInteractions();petRefresh();
 }
 function petMessage(message){const el=$('#petMessage');if(el)el.textContent=message}
+function canFeed(snack,p){return !!snack&&coins>=snack.cost&&p.satiety<99&&!isPetAsleep(p)}
 function petRefresh(){
   if(!activePet())return;
-  const love=petStats[petCharacter]||0;
-  $('#petCoins').textContent=coins+'개';$('#petLoveValue').textContent=love+' / 100';$('#petLoveBar').style.width=love+'%';
-  ['juhan','yuri'].forEach(id=>$('#petLove-'+id).textContent='♥ '+(petStats[id]||0));
-  $('#petReward').hidden=love<100;
-  $$('.snack-item').forEach(b=>{const snack=SNACKS.find(s=>s.id===b.dataset.snack);b.disabled=coins<snack.cost||love>=100});
+  const p=petWorld[petCharacter],level=petLevel(p),need=petNeed(petCharacter),asleep=isPetAsleep(p), room=$('#petRoom');
+  $('#petCoins').textContent=coins+'개';$('#petLoveValue').textContent='♥ '+p.bond+' / 100';$('#petLoveBar').style.width=p.bond+'%';
+  $('#petStage').textContent='LV.'+level+' · '+PET_LEVELS[level-1].title;
+  $('#petGrowthNext').textContent=level<3?'다음 모습까지 ♥ '+(PET_LEVELS[level].need-p.bond):'♥ 평생 단짝이 되었어요! 계속 돌봐 줄 수 있어요.';
+  PET_IDS.forEach(id=>{const item=petWorld[id];$('#petLove-'+id).textContent='LV.'+petLevel(item)+' ♥ '+item.bond;const artEl=$('#petTabArt-'+id),src=img(petArt(id),true);if(artEl.getAttribute('src')!==src)artEl.src=src});
+  $('#petReward').hidden=p.claimedLevel>=level;
+  updateCareMeters(petCharacter,'roomCare');changePetSprite($('#petBody .pocket-sprite'),petArt(petCharacter));
+  room.classList.toggle('pet-sleeping',asleep);room.classList.toggle('pet-needy',need.kind==='needy');room.classList.toggle('pet-final',level===3);
+  if(!petReactionTimer||asleep)$('#petBubble').textContent=need.bubble;
+  $('#petMess').hidden=!p.mess;$('#petMess').textContent='💩'.repeat(p.mess);
+  $('#petClean').disabled=p.clean>=99&&!p.mess;$('#petPatButton').disabled=asleep;
+  $('#petSleep').textContent=asleep?'☀ 깨우기':'☾ 재우기';$('#petSleep').setAttribute('aria-pressed',String(asleep));
+  $$('.snack-item').forEach(b=>{const snack=SNACKS.find(s=>s.id===b.dataset.snack);b.disabled=!canFeed(snack,p)});
   if(selectedSnack&&($('[data-snack="'+selectedSnack+'"]')?.disabled))selectSnack(null);
+}
+function petCareAction(kind){
+  if(!activePet())return;
+  advancePets();const p=petWorld[petCharacter],name=petName(petCharacter);
+  clearTimeout(petReactionTimer);petReactionTimer=0;$('#petBody').classList.remove('pet-munch','pet-wag','pet-nuzzle');
+  if(kind==='clean'){
+    if(p.clean>=99&&!p.mess){petMessage('이미 깨끗한 방이에요!');return}
+    const gain=p.mess||p.clean<85?2:0;p.clean=100;p.mess=0;p.mood=petClamp(p.mood+5);p.bond=petClamp(p.bond+gain);
+    petMessage(name+'의 방이 반짝반짝! 기분도 좋아졌어요.');petBurst('eat');beep('win');
+  }else if(isPetAsleep(p)){p.sleepUntil=0;petMessage(name+'가 눈을 비비며 일어났어요!');beep()}
+  else{p.sleepUntil=Date.now()+6*HOUR;cancelPetDrag();selectSnack(null);petMessage('불을 끄고 '+name+'를 재웠어요. 자는 동안 기분이 회복돼요.');beep()}
+  savePets();petRefresh();
+}
+function claimGrowthReward(){
+  if(!activePet())return;
+  const p=petWorld[petCharacter],level=petLevel(p);if(p.claimedLevel>=level)return;
+  p.claimedLevel++;const earned=p.claimedLevel===3?5:3;coins+=earned;savePets();petRefresh();
+  petMessage('성장 선물! 코인 '+earned+'개와 추억을 받았어요 ♡');reward();
 }
 function restartClass(el,cls,others=[]){
   if(!el)return;el.classList.remove(cls,...others);void el.offsetWidth;el.classList.add(cls);
@@ -146,16 +238,19 @@ function petReact(kind,x,y,snack,pointChange){
   petMessage(choice[1]+(pointChange?' (+♥ '+pointChange+')':''));
   if(snack){const e=document.createElement('span');e.className='pet-bite';e.textContent=snack.icon;$('#petParticles').appendChild(e);setTimeout(()=>e.remove(),640)}
   petBurst(kind,x,y);clearTimeout(petReactionTimer);
-  petReactionTimer=setTimeout(()=>{if(!activePet())return;body.classList.remove('pet-munch','pet-wag','pet-nuzzle');bubble.textContent=(petStats[petCharacter]||0)>=100?'♥ 가득!':petCharacter==='juhan'?'♡':'…♡'},1050);
+  petReactionTimer=setTimeout(()=>{petReactionTimer=0;if(!activePet())return;body.classList.remove('pet-munch','pet-wag','pet-nuzzle');bubble.textContent=petNeed(petCharacter).bubble},1050);
 }
 function petCare(amount,cost=0,x,y,snack=null){
   if(!activePet())return false;
-  const old=petStats[petCharacter]||0;
-  if(cost&&old>=100){petMessage('애정도가 가득 찼어요! 추억을 뽑아 보세요.');return false}
-  if(coins<cost){petMessage('간식 코인이 부족해요. 미니게임에서 모아 와 주세요!');return false}
-  coins-=cost;petStats[petCharacter]=Math.min(100,old+amount);const gain=petStats[petCharacter]-old;
-  savePets();petRefresh();beep(cost?'win':'click');petReact(cost?'eat':'pat',x,y,snack,gain);
-  if(gain&&petStats[petCharacter]===100)toast('♥ '+(petCharacter==='juhan'?'주한':'유리')+' 애정도가 가득 찼어요!');
+  advancePets();const p=petWorld[petCharacter],old=p.bond,oldLevel=petLevel(p);
+  if(isPetAsleep(p)){petMessage('쿨쿨… 자는 중이에요. 불을 켜면 깨울 수 있어요.');petRefresh();return false}
+  if(snack&&!canFeed(snack,p)){petMessage(p.satiety>=99?'배가 불러요! 나중에 또 주세요.':'간식 코인이 부족해요. 무료 기본밥도 있어요!');petRefresh();return false}
+  coins-=cost;
+  if(snack){p.satiety=petClamp(p.satiety+snack.food);p.mood=petClamp(p.mood+snack.mood);p.nextMessAt=Math.min(p.nextMessAt,Date.now()+20*60000)}
+  else{p.mood=petClamp(p.mood+5)}
+  p.bond=petClamp(old+amount);const gain=p.bond-old;
+  savePets();petRefresh();beep(snack?'win':'click');petReact(snack?'eat':'pat',x,y,snack,gain);
+  if(petLevel(p)>oldLevel){toast('♥ '+petName(petCharacter)+' 성장! '+PET_LEVELS[petLevel(p)-1].title);restartClass($('#petBody .pocket-sprite'),'pet-evolution')}
   return true;
 }
 function petPat(x,y){
@@ -165,7 +260,7 @@ function petPat(x,y){
 function selectSnack(id){
   if(!activePet())return;
   const snack=SNACKS.find(s=>s.id===id);
-  if(snack&&(coins<snack.cost||(petStats[petCharacter]||0)>=100)){petMessage('지금은 이 간식을 줄 수 없어요.');return}
+  if(snack&&!canFeed(snack,petWorld[petCharacter])){petMessage('지금은 이 간식을 줄 수 없어요.');return}
   selectedSnack=snack?snack.id:null;
   $$('.snack-item').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.snack===selectedSnack)));
   $('#petRoom').classList.toggle('feeding',!!selectedSnack);
@@ -332,8 +427,8 @@ function credits(){content.innerHTML=section('작품 출처','CREDITS')+'<div cl
 function setPower(on,play=true){powered=on;$('.device').classList.toggle('off',!on);$('#power').setAttribute('aria-pressed',String(on));$('#screenContent').hidden=!on;$('#offScreen').hidden=on;if(!on)stopGame();else if(current==='games'&&game!=='menu'){game='menu';render()}if(play)beep()}
 function setSound(){soundOn=!soundOn;write('sound',soundOn);$('#sound').setAttribute('aria-pressed',String(soundOn));$('#sound span').textContent=soundOn?'ON':'OFF';beep()}
 function navDirection(dir){if(!powered)return;selected=(selected+dir+nav.length)%nav.length;$$('.nav-item').forEach((b,i)=>b.classList.toggle('keyboard',i===selected));beep()}
-function action(act){switch(act){case'copy-yuri-prompt':copyYuriPrompt();break;case'next-line':lineIndex=(lineIndex+1)%lines.length;$('#lineImg').src=img(lines[lineIndex][2],true);$('#lineName').textContent=lines[lineIndex][0];$('#lineText').textContent=lines[lineIndex][1];break;case'story-prev':storyIndex=Math.max(0,storyIndex-1);story();break;case'story-next':storyIndex=Math.min(storyChapters().length-1,storyIndex+1);story();break;case'story-end':collect(2805);openArt(2805);break;case'draw':reward();break;case'toggle-collected':onlyCollected=!onlyCollected;page=0;gallery();break;case'prev-page':page--;renderGalleryList();break;case'next-page':page++;renderGalleryList();break;case'game-menu':stopGame();game='menu';games();break;case'pet-reward':if((petStats[petCharacter]||0)>=100){petStats[petCharacter]=0;savePets();pet('새로운 애정 쌓기를 시작해요!');reward()}break;case'shoot':shoot();break}}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.go){go(d.go);if(d.character)document.getElementById(d.character)?.scrollIntoView({block:'nearest',behavior:'smooth'});return}if(d.action){action(d.action);return}if(d.route){storyRoute=d.route==='turnover'?'turnover':'main';storyIndex=0;story();return}if(d.chapter!==undefined){storyIndex=Math.max(0,Math.min(storyChapters().length-1,Number(d.chapter)));story();content.focus({preventScroll:true});return}if(d.arcStart){beginArcade(d.arcStart);return}if(d.arc!==undefined){arcadeTap(d.arc);return}if(d.category){category=d.category;page=0;gallery();return}if(d.art){openArt(Number(d.art),filteredArts().map(a=>a.id));return}if(d.game){startGame(d.game);return}if(d.pet){petCharacter=d.pet;pet();return}if(d.direction){navDirection(Number(d.direction));return}});
+function action(act){switch(act){case'copy-yuri-prompt':copyYuriPrompt();break;case'next-line':lineIndex=(lineIndex+1)%lines.length;$('#lineImg').src=img(lines[lineIndex][2],true);$('#lineName').textContent=lines[lineIndex][0];$('#lineText').textContent=lines[lineIndex][1];break;case'story-prev':storyIndex=Math.max(0,storyIndex-1);story();break;case'story-next':storyIndex=Math.min(storyChapters().length-1,storyIndex+1);story();break;case'story-end':collect(2805);openArt(2805);break;case'draw':reward();break;case'toggle-collected':onlyCollected=!onlyCollected;page=0;gallery();break;case'prev-page':page--;renderGalleryList();break;case'next-page':page++;renderGalleryList();break;case'game-menu':stopGame();game='menu';games();break;case'pet-reward':claimGrowthReward();break;case'pet-clean':petCareAction('clean');break;case'pet-sleep':petCareAction('sleep');break;case'shoot':shoot();break}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.homePet&&PET_IDS.includes(d.homePet)){petCharacter=d.homePet;go('games');startGame('pet');return}if(d.go){go(d.go);if(d.character)document.getElementById(d.character)?.scrollIntoView({block:'nearest',behavior:'smooth'});return}if(d.action){action(d.action);return}if(d.route){storyRoute=d.route==='turnover'?'turnover':'main';storyIndex=0;story();return}if(d.chapter!==undefined){storyIndex=Math.max(0,Math.min(storyChapters().length-1,Number(d.chapter)));story();content.focus({preventScroll:true});return}if(d.arcStart){beginArcade(d.arcStart);return}if(d.arc!==undefined){arcadeTap(d.arc);return}if(d.category){category=d.category;page=0;gallery();return}if(d.art){openArt(Number(d.art),filteredArts().map(a=>a.id));return}if(d.game){startGame(d.game);return}if(d.pet){petCharacter=d.pet;pet();return}if(d.direction){navDirection(Number(d.direction));return}});
 function toggleMusic(){
   const panel=$('#bgmPanel'),toggle=$('#bgmToggle');
   if(!panel.hidden){panel.hidden=true;toggle.setAttribute('aria-expanded','false');return}
@@ -354,4 +449,4 @@ $('#bgmStop').addEventListener('click',stopMusic);
 $('#power').addEventListener('click',()=>setPower(!powered));$('#wake').addEventListener('click',()=>setPower(true));$('#sound').addEventListener('click',setSound);$('#selectBtn').addEventListener('click',setSound);$('#bBtn').addEventListener('click',()=>go('home'));$('#aBtn').addEventListener('click',()=>{if(powered){if(current==='games'&&game==='basket'&&arcade?.running)shoot();else go(nav[selected][0])}});$('#startBtn').addEventListener('click',()=>go('games'));$('#artDialog').addEventListener('close',()=>{if(current==='gallery')renderGalleryList()});$('#closeDialog').addEventListener('click',()=>$('#artDialog').close());$('#nextArt').addEventListener('click',()=>cycleArt(1));$('#prevArt').addEventListener('click',()=>cycleArt(-1));$('#artDialog').addEventListener('click',e=>{if(e.target===$('#artDialog'))$('#artDialog').close()});
 document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','BUTTON'].includes(document.activeElement?.tagName))return;if($('#artDialog').open){if(e.key==='ArrowLeft')cycleArt(-1);if(e.key==='ArrowRight')cycleArt(1);return}if(!powered)return;if(current==='games'&&game==='basket'&&arcade?.running&&[' ','Enter'].includes(e.key)){e.preventDefault();shoot();return}if(['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(e.key)){e.preventDefault();navDirection(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1)}if(e.key==='Enter'){e.preventDefault();go(nav[selected][0])}if(e.key==='Escape')go('home')});
 window.addEventListener('hashchange',()=>go(location.hash.slice(1),false));
-const now=new Date(), koreaDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now), datePart=k=>Number(koreaDate.find(x=>x.type===k).value);$('#counter').textContent=Math.max(0,Math.floor((Date.UTC(datePart('year'),datePart('month')-1,datePart('day'))-Date.UTC(2025,9,28))/86400000));$('#sound').setAttribute('aria-pressed',String(soundOn));$('#sound span').textContent=soundOn?'ON':'OFF';updateCount();go(location.hash.slice(1)||'home',false);
+const now=new Date(), koreaDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now), datePart=k=>Number(koreaDate.find(x=>x.type===k).value);$('#counter').textContent=Math.max(0,Math.floor((Date.UTC(datePart('year'),datePart('month')-1,datePart('day'))-Date.UTC(2025,9,28))/86400000));$('#sound').setAttribute('aria-pressed',String(soundOn));$('#sound span').textContent=soundOn?'ON':'OFF';updateCount();advancePets();savePets();go(location.hash.slice(1)||'home',false);setInterval(tickPets,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickPets()});window.addEventListener('focus',tickPets);window.addEventListener('pagehide',()=>{advancePets();savePets()});
