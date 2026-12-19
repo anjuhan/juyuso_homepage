@@ -79,3 +79,85 @@
 .prompt-head .label{font-size:10px}
 .prompt-text{width:100%;height:150px;resize:vertical;background:#fff;border:1px solid #b6cae1;color:#364c6c;padding:11px;font:13px/1.65 var(--body);overflow-wrap:anywhere;display:block}
 @media(max-width:480px){.player-menu{padding:9px}.player-banner{min-height:95px}.player-banner h2{font-size:40px}.player-banner .label{font-size:10px}.player-avatar{width:70px;height:70px}.player-id{padding:9px;gap:9px}.player-id h3{font-size:23px}.player-handle{font-size:12px}.player-tags{font-size:12px;gap:5px}.player-group-body li{font-size:14px}.player-decoration{display:none}.player-pair{padding:8px}.player-pair h4{font-size:17px}.player-pair p{font-size:12px}.player-pair.main-pair{align-items:flex-start;gap:8px}.main-pair img{width:28%}.prompt-text{height:210px;font-size:14px}.prompt-panel{padding:10px}}
+
+/* Two story routes and the three-step rescue */
+.route-tabs{display:flex;gap:7px;margin:0 0 12px}
+.route-tabs .pixel-btn{flex:1;min-width:0;padding:10px 6px;white-space:normal}
+.route-intro{border:2px solid #9cb8d8;background:#f7e9f1;padding:14px;margin-bottom:12px}
+.route-intro h3{font:400 20px/1.5 var(--pixel);color:#3e5e91;margin:5px 0 7px}
+.route-intro p{font-size:14px;line-height:1.65;margin:0}
+.turnover-intro{background:#e5edf7;border-color:#7798b8}
+.rescue-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:12px}
+.rescue-map span{background:#fff9fc;border:1px solid #d7b3cd;padding:6px 2px;text-align:center;font:12px/1.45 var(--pixel);color:#536b95}
+.rescue-map b{display:block;font-size:19px;color:#b374a1}
+.narrative{margin-top:0}
+.narrative .story-stage{align-items:flex-start;margin:10px 0 8px}
+.narrative .story-stage h3{font:400 21px/1.5 var(--pixel);margin:0 0 6px;color:#3e5e91}
+.narrative .story-stage p{line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
+.narrative .choices{margin-top:15px}
+.story-index{display:grid;gap:6px;margin-top:18px}
+.story-index>h3{font:13px/1.5 var(--pixel);color:#54769f;margin:0 0 3px}
+.story-index-row{display:grid;grid-template-columns:46px 1fr 16px;align-items:center;gap:9px;text-align:left;background:#f8fbff;color:#364b67;border:1px solid #b8cde4;padding:7px;min-width:0}
+.story-index-row img{width:46px;height:46px;object-fit:contain;background:#e6edf8}
+.story-index-row small{display:block;color:#597aa1;font:11px/1.4 var(--pixel)}
+.story-index-row b{font:400 15px/1.4 var(--pixel)}
+.story-index-row.active{border:2px solid #6c8dbd;background:#f8e7f0;padding:6px}
+.arcade-wallet{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f4e4ef;border:2px solid #d2b4ce;padding:9px 11px;color:#765777;font:13px/1.4 var(--pixel)}
+.pet-launch{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0 14px;text-align:left;background:#e9f2ff;border:2px solid #a5bfdc;padding:9px;color:#405779}
+.pet-launch>div:nth-child(2){flex:1;min-width:0}
+.pet-launch h3{font:400 18px/1.4 var(--pixel);margin:0 0 4px}
+.pet-launch p{font-size:13px;line-height:1.5;margin:0}
+.pet-duo{display:flex;align-items:end;max-width:44%;flex-shrink:0}
+.pet-duo img{width:50%;max-width:65px;height:65px;object-fit:contain}
+.arcade-card-title{display:flex;align-items:center;gap:4px;justify-content:space-between}
+.arcade-card-title>span{font:11px/1.3 var(--pixel);color:#a0648d;flex:none}
+.game-record{border-top:1px solid #c7d8eb;margin-top:8px;padding-top:6px;color:#5077a7;font:12px/1.4 var(--pixel);display:flex;justify-content:space-between;gap:4px}
+.arcade-ready,.arcade-result{border:2px solid #98b4d9;text-align:center;background:#e8f2fc;padding:18px;display:grid;gap:12px;justify-items:center}
+.arcade-ready img{width:100%;height:145px;object-fit:contain;background:#f8fbff}
+.arcade-ready h3,.arcade-result h3{font:400 27px/1.4 var(--pixel-title);color:#5478ac;margin:0}
+.arcade-ready p{line-height:1.6;margin:0;max-width:330px}
+.ready-rules{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;font:12px/1.5 var(--pixel)}
+.ready-rules span{background:#fff;border:1px solid #bed0e5;padding:5px}
+.arcade-hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;text-align:center}
+.arcade-hud>div{border:1px solid #a6bdd9;padding:6px 2px;background:#e9f3ff;min-width:0}
+.arcade-hud small{display:block;font:11px/1.2 var(--pixel);color:#4b6d99}
+.arcade-hud strong{display:block;font:400 20px/1.5 var(--pixel);color:#405b85;white-space:nowrap}
+#arcLife{font-size:17px;color:#c16b99}
+.arc-total,.arcade-round{height:10px;background:#dbe6f4;border:1px solid #a6bdd9;overflow:hidden}
+.arc-total span,.arcade-round span{display:block;width:100%;height:100%;background:#527eaf}
+.arcade-round span{background:#d78cb9}
+.arcade-status{text-align:center;height:23px;line-height:23px;font:14px/23px var(--pixel);color:#5378a7;white-space:nowrap}
+.arcade-status.good{color:#477fa3}
+.arcade-status.miss{color:#a34d78}
+.arcade-field{padding:9px;background:#eef5fc;border:2px solid #a6bddc;display:grid;gap:10px;touch-action:manipulation;user-select:none}
+.arcade-tip{margin:0!important}
+.catch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%;max-width:360px;margin:auto}
+.catch-cell{aspect-ratio:1;border:2px solid #a9c4df;background:#dbe9f7;min-width:0;padding:4px;display:grid;place-items:center;color:#8ca8c7;font-size:21px}
+.catch-cell.catch-target{background:#f9e0ef;border-color:#ce8eb8}
+.catch-cell img{width:100%;height:100%;max-height:105px;object-fit:contain;pointer-events:none}
+.catch-cell:active,.arc-donut-grid button:active{transform:scale(.97)}
+.basket-arc-art{display:flex;align-items:center;justify-content:center;gap:9px;height:105px;background:#d9e9f8}
+.basket-arc-art img{width:70%;height:100%;object-fit:contain}
+.basket-arc-art span{font-size:36px}
+.arcade-basket{height:32px}
+.arcade-basket .cursor{width:4px;transform:translateX(-50%);z-index:2}
+.shoot-button{width:100%;min-height:48px;font-size:18px;touch-action:manipulation}
+.arc-order{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:1px solid #a8bddb;padding:8px;min-height:66px}
+.arc-order span{font:11px/1.4 var(--pixel);color:#6686ad}
+.arc-order b{font:400 16px/1.5 var(--pixel);color:#466893}
+.arc-order img{height:48px;width:48px;object-fit:contain}
+.arc-donut-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.arc-donut-grid button{display:grid;gap:6px;justify-items:center;min-width:0;border:2px solid #a9c0df;background:#fff5fb;padding:8px;color:#50678b;font:14px/1.4 var(--pixel)}
+.arc-donut-grid img{height:96px;width:100%;object-fit:contain;pointer-events:none}
+.result-score{font:400 52px/1 var(--pixel-title);color:#c374a3}
+.result-score small{font:13px/1 var(--pixel);color:#6788b0}
+.result-details{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;font-size:14px}
+.result-details span{background:#fff;padding:9px;border:1px solid #b9d0e8}
+.result-details b{display:block;font:400 20px/1.4 var(--pixel);color:#527da9}
+.pet-care-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pet-choice{display:grid;gap:4px;justify-items:center;border:2px solid #a8bfdc;background:#e8f2ff;color:#4d6a92;padding:8px;font:14px/1.4 var(--pixel)}
+.pet-choice.active{background:#f7e6f0;border-color:#ca91b8}
+.pet-choice img{height:110px;width:100%;object-fit:contain}
+.pet-choice span{color:#b66e9d}
+.pet-message{text-align:center;font-size:14px;margin:0}
+@media(max-width:480px){.route-tabs .pixel-btn{font-size:12px}.route-intro{padding:10px}.route-intro h3{font-size:18px}.rescue-map span{font-size:10px}.narrative .story-stage{display:block}.narrative .story-stage img{display:block;width:100%;height:110px;max-height:110px;object-fit:contain;margin-bottom:8px}.narrative .story-stage h3{font-size:19px}.arcade-ready,.arcade-result{padding:12px}.arcade-hud small{font-size:10px}.arcade-hud strong{font-size:17px}#arcLife{font-size:14px}.catch-grid{gap:5px}.catch-cell{max-height:90px}.catch-cell img{max-height:74px}.arc-donut-grid img{height:83px}.pet-choice img{height:86px}.pet-duo img{height:50px}.pet-launch h3{font-size:16px}.game-record{font-size:10px}.arcade-card-title h3{font-size:14px}.arcade-card-title>span{font-size:10px}}
