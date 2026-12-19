@@ -43,3 +43,39 @@
 .juyuso-tags span{border:1px solid #b9cce3;background:#f7faff;color:#385f9a;font:400 12px/1.4 var(--pixel);padding:4px 6px;white-space:nowrap}
 .hero-copy .juyuso-tags{margin-top:-7px;margin-bottom:17px}
 @media(max-width:480px){.hero-copy .juyuso-tags{justify-content:center;margin-top:0}.juyuso-tags span{font-size:11px;padding:4px 5px}}
+
+/* Public player menu — diner-style profile using the site's existing palette. */
+.player-menu{padding:15px 15px 12px;background:#fff0ed;border:2px solid #628bbb;box-shadow:3px 3px #c3d4e5;position:relative;overflow:hidden}
+.player-menu:before,.player-menu:after{content:'';display:block;height:14px;background:conic-gradient(#7499c7 25%,transparent 0 50%,#7499c7 0 75%,transparent 0) 0 0/14px 14px}
+.player-banner{display:flex;align-items:center;justify-content:space-between;min-height:120px;gap:8px;padding:13px 5px;margin:4px 0 9px}
+.player-banner h2{font-family:var(--pixel-title);font-size:clamp(41px,6vw,57px);letter-spacing:0;line-height:1.05;color:#547baa;text-shadow:2px 2px #e7bbd3}
+.player-banner img{width:45%;max-width:168px;max-height:140px;object-fit:contain}
+.player-banner .label{font-size:12px;color:#577ca9;margin-bottom:8px}
+.player-id{display:flex;align-items:center;gap:14px;background:#fff9f7;border:1px solid #cccedd;padding:12px;margin-bottom:15px}
+.player-avatar{width:88px;height:88px;object-fit:cover;border:3px solid #7398c5;border-radius:50%;background:#d8e7f8;flex:none}
+.player-id h3{font-family:var(--pixel-title);color:#486fa5;font-size:26px;line-height:1.25}
+.player-handle{display:inline-block;color:#876a9e;font-family:var(--pixel);font-size:14px;text-decoration:underline;text-underline-offset:3px;margin:3px 0;overflow-wrap:anywhere}
+.player-tags{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;margin-top:4px}
+.player-group{margin:0 0 15px}
+.player-group>h3{background:#547eb0;color:white;text-align:center;font:400 15px/1.4 var(--pixel);letter-spacing:.6px;padding:6px}
+.player-group-body{display:flex;gap:8px;align-items:flex-end;padding:10px 3px 0}
+.player-group-body ul{padding:0 0 0 15px;margin:0;flex:1;min-width:0}
+.player-group-body li{font-size:15px;line-height:1.65;margin:0 0 4px;overflow-wrap:break-word;word-break:normal}
+.player-group-body li::marker{color:#6b90bd}
+.player-decoration{width:25%;max-width:115px;min-width:65px;object-fit:contain;flex:none}
+.player-pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.player-pair{padding:10px;border:1px solid #8ba9cc;background:#fff8f6;min-width:0}
+.player-pair h4{margin:0 0 5px;font-family:var(--pixel);color:#547aaa;font-size:19px;font-weight:400}
+.player-pair p{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.player-pair .pair-source{color:#785b83;margin-bottom:4px}
+.player-pair.main-pair{display:flex;align-items:center;gap:12px;grid-column:1/-1;background:#f4f0ff}
+.main-pair img{width:30%;max-width:125px;height:auto;object-fit:contain}
+.main-pair>div{min-width:0;flex:1}
+.main-label{display:inline-block;font:400 10px/1.3 var(--pixel);padding:3px 5px;color:#fff;background:#547eb0;vertical-align:middle}
+.player-thanks{text-align:center;font:400 12px/1.5 var(--pixel);margin:12px 0;color:#547eb0}
+.prompt-panel{margin-top:15px;background:#edf5ff;border:2px solid #9cb9de;padding:13px}
+.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+.prompt-head h3{font:400 18px/1.4 var(--pixel);margin:0 0 3px}
+.prompt-head .label{font-size:10px}
+.prompt-text{width:100%;height:150px;resize:vertical;background:#fff;border:1px solid #b6cae1;color:#364c6c;padding:11px;font:13px/1.65 var(--body);overflow-wrap:anywhere;display:block}
+@media(max-width:480px){.player-menu{padding:9px}.player-banner{min-height:95px}.player-banner h2{font-size:40px}.player-banner .label{font-size:10px}.player-avatar{width:70px;height:70px}.player-id{padding:9px;gap:9px}.player-id h3{font-size:23px}.player-handle{font-size:12px}.player-tags{font-size:12px;gap:5px}.player-group-body li{font-size:14px}.player-decoration{display:none}.player-pair{padding:8px}.player-pair h4{font-size:17px}.player-pair p{font-size:12px}.player-pair.main-pair{align-items:flex-start;gap:8px}.main-pair img{width:28%}.prompt-text{height:210px;font-size:14px}.prompt-panel{padding:10px}}
