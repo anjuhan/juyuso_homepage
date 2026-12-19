@@ -9,3 +9,5 @@ window.ART = [
 [2803,'호랑이 운동선수','동물화'],[2804,'함께 있는 순간','추억'],[2805,'보랏빛 결혼식','추억'],[2806,'파란색 스티커','SD'],[2807,'작은 팬시 페어','SD'],[2808,'나란히 앉아','일상'],[2809,'인형 주한','SD'],[2810,'인형 유리','SD']
 ].map(([id,title,category,artist=''])=>({id,title,category,artist}));
 window.PLAYER = {name:'',intro:'',likes:'',boundaries:'',links:''};
+
+window.JUYUSO_TAGS = ["#첫사랑","#짝사랑","#쌍방구원","#삼단구원"];
