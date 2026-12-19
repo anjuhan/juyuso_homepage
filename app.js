@@ -79,19 +79,32 @@ const gameCards=[
 ];
 let coins=Math.max(0,Number(read('arcadeCoins',5))||0);
 let bestScores=read('arcadeBest',{})||{};
-const PET_IDS=['juhan','yuri'], HOUR=3600000, PET_LEVELS=[{need:0,title:'첫 만남',art:[2791,2792]},{need:40,title:'마음 열기',art:[2751,2752]},{need:100,title:'평생 단짝',art:[2763,2764]}];
+const PET_IDS=['juhan','yuri'], HOUR=3600000, PET_ART={juhan:2791,yuri:2792}, PET_LEVELS=[{need:0,days:0,size:.55,title:'아기 호랑이'},{need:45,days:2,size:.70,title:'조금 자랐어요'},{need:80,days:5,size:.85,title:'튼튼 호랑이'},{need:100,days:10,size:1,title:'다 자란 호랑이'}];
+const petDay=now=>new Date(now+9*HOUR).toISOString().slice(0,10);
+const CARE_PATS=5, CARE_HEALTH=70;
+function healthyPet(p){return p.satiety>=CARE_HEALTH&&p.mood>=CARE_HEALTH&&p.clean>=CARE_HEALTH&&!p.mess}
+function resetPetCareDay(p,now=Date.now()){const date=petDay(now);if(p.careDate!==date){p.careDate=date;p.fedToday=false;p.patsToday=0;p.qualifiedToday=false}}
+function evaluatePetGrowth(p,now=Date.now()){
+  resetPetCareDay(p,now);
+  if(!p.qualifiedToday&&p.fedToday&&p.patsToday>=CARE_PATS&&healthyPet(p)){p.qualifiedToday=true;p.careDays++}
+  while(p.growthStage<PET_LEVELS.length){const next=PET_LEVELS[p.growthStage];if(p.bond<next.need||p.careDays<next.days||!healthyPet(p))break;p.growthStage++}
+}
+function notePetCare(p,kind,now=Date.now()){resetPetCareDay(p,now);if(kind==='feed')p.fedToday=true;if(kind==='pat')p.patsToday=Math.min(CARE_PATS,p.patsToday+1);evaluatePetGrowth(p,now)}
+function petScale(p){const i=petLevel(p)-1,stage=PET_LEVELS[i],next=PET_LEVELS[i+1];if(!next)return stage.size;const bond=(p.bond-stage.need)/(next.need-stage.need),days=(p.careDays-stage.days)/(next.days-stage.days);return stage.size+(next.size-stage.size)*Math.max(0,Math.min(.98,bond,days))}
+
 const PET_METERS=[['satiety','🍚','포만감'],['mood','♡','기분'],['clean','✦','청결']];
 const petClamp=(n,min=0,max=100)=>Math.max(min,Math.min(max,n));
 const petNumber=(n,fallback)=>Number.isFinite(n)?n:fallback;
 const legacyPetStats=read('petStats',{juhan:Number(read('petLove',0))||0,yuri:0})||{};
 const storedPetWorld=read('petWorldV2',{})||{};
 function makePet(id,now=Date.now()){
-  const old=storedPetWorld[id]||{};
-  return {bond:Math.round(petClamp(petNumber(old.bond,petNumber(legacyPetStats[id],0)))),satiety:petClamp(petNumber(old.satiety,80)),mood:petClamp(petNumber(old.mood,85)),clean:petClamp(petNumber(old.clean,90)),mess:Math.floor(petClamp(petNumber(old.mess,0),0,3)),lastSeen:Math.min(now,petNumber(old.lastSeen,now)),sleepUntil:Math.max(0,Math.min(now+6*HOUR,petNumber(old.sleepUntil,0))),nextMessAt:petNumber(old.nextMessAt,now+4*HOUR),claimedLevel:Math.floor(petClamp(petNumber(old.claimedLevel,1),1,3))};
+  const old=storedPetWorld[id]||{},bond=Math.round(petClamp(petNumber(old.bond,petNumber(legacyPetStats[id],0)))),today=petDay(now);
+  const previousLevel=bond>=100?3:bond>=40?2:1, claimedLevel=Math.floor(petClamp(petNumber(old.claimedLevel,1),1,PET_LEVELS.length));
+  return {bond,satiety:petClamp(petNumber(old.satiety,80)),mood:petClamp(petNumber(old.mood,85)),clean:petClamp(petNumber(old.clean,90)),mess:Math.floor(petClamp(petNumber(old.mess,0),0,3)),lastSeen:Math.min(now,petNumber(old.lastSeen,now)),sleepUntil:Math.max(0,Math.min(now+6*HOUR,petNumber(old.sleepUntil,0))),nextMessAt:petNumber(old.nextMessAt,now+4*HOUR),claimedLevel,growthStage:Math.floor(petClamp(petNumber(old.growthStage,Math.max(previousLevel,claimedLevel)),1,PET_LEVELS.length)),careDays:Math.max(0,Math.floor(petNumber(old.careDays,0))),careDate:today,fedToday:old.careDate===today&&old.fedToday===true,patsToday:old.careDate===today?Math.floor(petClamp(petNumber(old.patsToday,0),0,CARE_PATS)):0,qualifiedToday:old.careDate===today&&old.qualifiedToday===true};
 }
 let petWorld=Object.fromEntries(PET_IDS.map(id=>[id,makePet(id)]));
-function petLevel(p){return p.bond>=100?3:p.bond>=40?2:1}
-function petArt(id){return PET_LEVELS[petLevel(petWorld[id])-1].art[PET_IDS.indexOf(id)]}
+function petLevel(p){return p.growthStage}
+function petArt(id){return PET_ART[id]}
 function petName(id){return id==='juhan'?'주한':'유리'}
 function isPetAsleep(p,now=Date.now()){return p.sleepUntil>now}
 function advancePets(now=Date.now()){
@@ -104,7 +117,7 @@ function advancePets(now=Date.now()){
     p.clean=petClamp(p.clean-5*awake-2*asleep);
     if(now>=p.nextMessAt){const events=1+Math.floor((now-p.nextMessAt)/(4*HOUR)),added=Math.min(3-p.mess,events);p.mess+=added;p.clean=petClamp(p.clean-8*added);p.nextMessAt+=events*4*HOUR}
     if(p.sleepUntil<=now)p.sleepUntil=0;
-    p.lastSeen=now;
+    p.lastSeen=now;evaluatePetGrowth(p,now);
   }
 }
 function savePets(){write('petWorldV2',petWorld);write('petStats',Object.fromEntries(PET_IDS.map(id=>[id,petWorld[id].bond])));write('arcadeCoins',coins)}
@@ -114,8 +127,8 @@ function petNeed(id){
   if(p.satiety<30)return {bubble:j?'배고프다아!':'…배고파.',home:'배고파! 밥 줘 ♡',kind:'needy'};
   if(p.mess||p.clean<30)return {bubble:j?'방 좀 치워 줘!':'…청소해 줘.',home:p.mess?'응가를 치워 줘!':'방이 지저분해!',kind:'needy'};
   if(p.mood<35)return {bubble:j?'보고 싶었어…':'…왜 이제 와.',home:'쓰다듬어 줘…',kind:'needy'};
-  if(p.bond>=100)return {bubble:j?'우리 평생 단짝!':'…가지 마. ♡',home:j?'오늘도 같이 놀자!':'…옆에 있어. ♡',kind:'happy'};
-  if(p.bond>=40)return {bubble:j?'기다렸어!':'…좋아. ♡',home:j?'꼬리 살랑살랑 ♡':'몰래 기다렸어 ♡',kind:'happy'};
+  if(petLevel(p)===PET_LEVELS.length)return {bubble:j?'우리 평생 단짝!':'…가지 마. ♡',home:j?'오늘도 같이 놀자!':'…옆에 있어. ♡',kind:'happy'};
+  if(petLevel(p)>=2)return {bubble:j?'기다렸어!':'…좋아. ♡',home:j?'꼬리 살랑살랑 ♡':'몰래 기다렸어 ♡',kind:'happy'};
   return {bubble:j?'어서 와!':'…왔어?',home:j?'안녕! 놀아 줄래?':'…안녕.',kind:'normal'};
 }
 function spriteMarkup(id,extra=''){return '<span class="pocket-sprite '+extra+'" data-sprite-id="'+id+'"><img draggable="false" src="'+img(id)+'" alt="" decoding="async"></span>'}
@@ -127,10 +140,10 @@ function meterMarkup(id,prefix,mini=false){
 function updateCareMeters(id,prefix){const p=petWorld[id];for(const [key] of PET_METERS){const el=$('#'+prefix+'-'+id+'-'+key);if(!el)continue;el.classList.toggle('low',p[key]<35);el.querySelector('i').style.width=p[key]+'%';el.querySelector('small').textContent=Math.round(p[key]);el.querySelector('.care-track').setAttribute('aria-valuenow',String(Math.round(p[key])))}}
 function homePetPanel(){
   advancePets();savePets();
-  return '<section class="home-pets"><div class="home-pets-title"><strong>호랑이 포켓 ♡</strong><small>터치해서 돌봐 주기</small></div><div class="home-pet-grid">'+PET_IDS.map(id=>{const p=petWorld[id],n=petNeed(id);return '<button class="home-pet-card '+id+' '+n.kind+'" id="homePet-'+id+'" data-home-pet="'+id+'"><span class="home-pet-name"><b>'+petName(id)+'</b><small class="home-pet-level">LV.'+petLevel(p)+'</small></span><span class="home-pet-scene">'+spriteMarkup(petArt(id))+'<span class="home-pet-call">'+n.home+'</span></span><span class="home-pet-meters">'+meterMarkup(id,'homeCare',true)+'</span></button>'}).join('')+'</div></section>';
+  return '<section class="home-pets"><div class="home-pets-title"><strong>호랑이 포켓 ♡</strong><small>터치해서 돌봐 주기</small></div><div class="home-pet-grid">'+PET_IDS.map(id=>{const p=petWorld[id],n=petNeed(id);return '<button class="home-pet-card '+id+' '+n.kind+'" id="homePet-'+id+'" data-home-pet="'+id+'" style="--pet-scale:'+petScale(p).toFixed(3)+'"><span class="home-pet-name"><b>'+petName(id)+'</b><small class="home-pet-level">LV.'+petLevel(p)+'</small></span><span class="home-pet-scene">'+spriteMarkup(petArt(id))+'<span class="home-pet-call">'+n.home+'</span></span><span class="home-pet-meters">'+meterMarkup(id,'homeCare',true)+'</span></button>'}).join('')+'</div></section>';
 }
 function refreshHomePets(){
-  for(const id of PET_IDS){const el=$('#homePet-'+id);if(!el)continue;const n=petNeed(id);el.classList.remove('sleep','happy','normal','needy');el.classList.add(n.kind);el.querySelector('.home-pet-level').textContent='LV.'+petLevel(petWorld[id]);el.querySelector('.home-pet-call').textContent=n.home;changePetSprite(el.querySelector('.pocket-sprite'),petArt(id));updateCareMeters(id,'homeCare')}
+  for(const id of PET_IDS){const el=$('#homePet-'+id);if(!el)continue;const n=petNeed(id);el.classList.remove('sleep','happy','normal','needy');el.classList.add(n.kind);el.querySelector('.home-pet-level').textContent='LV.'+petLevel(petWorld[id]);el.style.setProperty('--pet-scale',petScale(petWorld[id]).toFixed(3));el.querySelector('.home-pet-call').textContent=n.home;changePetSprite(el.querySelector('.pocket-sprite'),petArt(id));updateCareMeters(id,'homeCare')}
 }
 function tickPets(){advancePets();savePets();refreshHomePets();if(activePet())petRefresh()}
 
@@ -193,15 +206,15 @@ function pet(msg='호랑이를 터치하거나 손가락으로 문질러 보세�
   content.innerHTML=gameTop('호랑이 포켓')+
   '<div class="arcade-wallet"><span>간식 코인</span><b id="petCoins">'+coins+'개</b></div>'+
   '<div class="pet-switch">'+PET_IDS.map(id=>'<button class="pet-tab '+(petCharacter===id?'active':'')+'" data-pet="'+id+'" aria-pressed="'+(petCharacter===id)+'"><img src="'+img(petArt(id),true)+'" id="petTabArt-'+id+'" alt=""><b>'+petName(id)+'</b><span id="petLove-'+id+'">LV.'+petLevel(petWorld[id])+' ♥ '+petWorld[id].bond+'</span></button>').join('')+'</div>'+
-  '<div class="pet-room '+petCharacter+'" id="petRoom"><div class="pet-wall"><span>♡</span><span>✦</span><span>☆</span></div><span class="pet-room-name">'+name+'의 작은 방</span><div class="pet-bubble" id="petBubble" aria-hidden="true">'+need.bubble+'</div><div class="pet-floor"></div><div class="pet-shadow"></div>'+
+  '<div class="pet-room '+petCharacter+'" id="petRoom" style="--pet-scale:'+petScale(p).toFixed(3)+'"><div class="pet-wall"><span>♡</span><span>✦</span><span>☆</span></div><span class="pet-room-name">'+name+'의 작은 방</span><div class="pet-bubble" id="petBubble" aria-hidden="true">'+need.bubble+'</div><div class="pet-floor"></div><div class="pet-shadow"></div>'+
   '<div class="pet-night" aria-hidden="true"><span>☾</span><i>✦</i><b>Z z z</b></div>'+
   '<button type="button" id="petAvatar" class="pet-avatar-action" aria-label="'+name+' 호랑이 쓰다듬기 또는 간식 먹이기"><span class="pet-body" id="petBody">'+spriteMarkup(petArt(petCharacter))+'</span><span class="pet-mouth-marker" aria-hidden="true">♡</span></button><button class="pet-mess" id="petMess" data-action="pet-clean" aria-label="응가 치우기" hidden>💩</button><div class="pet-particles" id="petParticles" aria-hidden="true"></div></div>'+
   '<div class="care-dashboard">'+meterMarkup(petCharacter,'roomCare')+'</div>'+
-  '<div class="pet-growth"><div class="score-row pet-affection"><span id="petStage">LV.'+level+' · '+PET_LEVELS[level-1].title+'</span><span id="petLoveValue">♥ '+p.bond+' / 100</span></div><div class="pet-meter"><span id="petLoveBar" style="width:'+p.bond+'%"></span></div><small id="petGrowthNext"></small><button class="pixel-btn pink pet-reward-btn" data-action="pet-reward" id="petReward" hidden>성장 선물 열기 🎁</button></div>'+
+  '<div class="pet-growth"><div class="score-row pet-affection"><span id="petStage">LV.'+level+' · '+PET_LEVELS[level-1].title+'</span><span id="petLoveValue">♥ '+p.bond+' / 100</span></div><div class="pet-meter"><span id="petLoveBar" style="width:'+p.bond+'%"></span></div><small id="petGrowthNext"></small><div class="pet-growth-today" id="petGrowthToday"></div><button class="pixel-btn pink pet-reward-btn" data-action="pet-reward" id="petReward" hidden>성장 선물 열기 🎁</button></div>'+
   '<p class="pet-message" id="petMessage" role="status">'+escapeHTML(msg)+'</p>'+
   '<div class="pet-care-actions"><button class="pixel-btn secondary" id="petPatButton" type="button">♡ 쓰다듬기</button><button class="pixel-btn secondary" data-action="pet-clean" id="petClean">✦ 청소하기</button><button class="pixel-btn secondary" data-action="pet-sleep" id="petSleep" aria-pressed="false">☾ 재우기</button></div>'+
   '<div class="pet-pantry"><div class="pet-pantry-head"><b>간식 바구니</b><span>호랑이에게 끌어다 주세요!</span></div><div class="snack-grid">'+SNACKS.map(s=>'<button type="button" class="snack-item" data-snack="'+s.id+'" aria-pressed="false"><span class="snack-icon">'+s.icon+'</span><b>'+s.name+'</b><small>'+(s.cost?s.cost+'코인':'무료')+'</small></button>').join('')+'</div><p class="snack-help" id="snackHelp">간식을 선택한 뒤 호랑이를 터치해도 돼요.</p></div>'+
-  '<p class="caption-note pet-persist-note">시간이 지나면 포만감·기분·청결이 변해요. 잠은 최대 6시간. 애정도는 줄어들지 않으며, 오래 못 와도 호랑이는 기다려요. 상태는 이 브라우저에 저장됩니다.</p></div>';
+  '<p class="caption-note pet-persist-note">시간이 지나면 포만감·기분·청결이 변해요. 돌봄 일수는 매일 한국시간 기준 한 번만 쌓이며, 연속일 필요는 없어요. 애정도와 성장한 크기는 줄어들지 않아요. 상태는 이 브라우저에 저장됩니다.</p></div>';
   bindPetInteractions();petRefresh();
 }
 function petMessage(message){const el=$('#petMessage');if(el)el.textContent=message}
@@ -211,11 +224,15 @@ function petRefresh(){
   const p=petWorld[petCharacter],level=petLevel(p),need=petNeed(petCharacter),asleep=isPetAsleep(p), room=$('#petRoom');
   $('#petCoins').textContent=coins+'개';$('#petLoveValue').textContent='♥ '+p.bond+' / 100';$('#petLoveBar').style.width=p.bond+'%';
   $('#petStage').textContent='LV.'+level+' · '+PET_LEVELS[level-1].title;
-  $('#petGrowthNext').textContent=level<3?'다음 모습까지 ♥ '+(PET_LEVELS[level].need-p.bond):'♥ 평생 단짝이 되었어요! 계속 돌봐 줄 수 있어요.';
+  const next=PET_LEVELS[level];
+  room.style.setProperty('--pet-scale',petScale(p).toFixed(3));
+  $('#petGrowthNext').textContent=next?'다음 성장 · 애정도 '+Math.min(p.bond,next.need)+'/'+next.need+' · 돌봄 '+Math.min(p.careDays,next.days)+'/'+next.days+'일':'♥ 다 자랐어요! 이 모습 그대로 함께해요.';
+  const checks=[['밥 또는 간식',p.fedToday?'완료':'1회',p.fedToday],['쓰다듬기',p.patsToday+'/'+CARE_PATS,p.patsToday>=CARE_PATS],['포만감·기분·청결',healthyPet(p)?'완료':'모두 70 이상, 청소',healthyPet(p)]];
+  $('#petGrowthToday').innerHTML='<strong>'+(p.qualifiedToday?'오늘 돌봄 완료! ♡':'오늘의 성장 조건')+'</strong>'+checks.map(([label,status,ok])=>'<span class="growth-check '+(ok?'done':'')+'"><i aria-hidden="true">'+(ok?'✓':'□')+'</i><b>'+label+'</b><small>'+status+'</small></span>').join('')+'<small class="growth-day-count">누적 돌봄 '+p.careDays+'일 · 하루 한 번 성장 기록</small>';
   PET_IDS.forEach(id=>{const item=petWorld[id];$('#petLove-'+id).textContent='LV.'+petLevel(item)+' ♥ '+item.bond;const artEl=$('#petTabArt-'+id),src=img(petArt(id),true);if(artEl.getAttribute('src')!==src)artEl.src=src});
   $('#petReward').hidden=p.claimedLevel>=level;
   updateCareMeters(petCharacter,'roomCare');changePetSprite($('#petBody .pocket-sprite'),petArt(petCharacter));
-  room.classList.toggle('pet-sleeping',asleep);room.classList.toggle('pet-needy',need.kind==='needy');room.classList.toggle('pet-final',level===3);
+  room.classList.toggle('pet-sleeping',asleep);room.classList.toggle('pet-needy',need.kind==='needy');room.classList.toggle('pet-final',level===PET_LEVELS.length);
   if(!petReactionTimer||asleep)$('#petBubble').textContent=need.bubble;
   $('#petMess').hidden=!p.mess;$('#petMess').textContent='💩'.repeat(p.mess);
   $('#petClean').disabled=p.clean>=99&&!p.mess;$('#petPatButton').disabled=asleep;
@@ -225,7 +242,7 @@ function petRefresh(){
 }
 function petCareAction(kind){
   if(!activePet())return;
-  advancePets();const p=petWorld[petCharacter],name=petName(petCharacter);
+  advancePets();const p=petWorld[petCharacter],name=petName(petCharacter),oldLevel=petLevel(p);
   clearTimeout(petReactionTimer);petReactionTimer=0;$('#petBody').classList.remove('pet-munch','pet-wag','pet-nuzzle');
   if(kind==='clean'){
     if(p.clean>=99&&!p.mess){petMessage('이미 깨끗한 방이에요!');return}
@@ -233,12 +250,12 @@ function petCareAction(kind){
     petMessage(name+'의 방이 반짝반짝! 기분도 좋아졌어요.');petBurst('eat');beep('win');
   }else if(isPetAsleep(p)){p.sleepUntil=0;petMessage((petCharacter==='juhan'?'주한이가':'유리가')+' 눈을 비비며 일어났어요!');beep()}
   else{p.sleepUntil=Date.now()+6*HOUR;cancelPetDrag();selectSnack(null);petMessage('불을 끄고 '+(petCharacter==='juhan'?'주한이를':'유리를')+' 재웠어요. 자는 동안 기분이 회복돼요.');beep()}
-  savePets();petRefresh();
+  notePetCare(p,kind);savePets();petRefresh();announcePetGrowth(p,oldLevel);
 }
 function claimGrowthReward(){
   if(!activePet())return;
   const p=petWorld[petCharacter],level=petLevel(p);if(p.claimedLevel>=level)return;
-  p.claimedLevel++;const earned=p.claimedLevel===3?5:3;coins+=earned;savePets();petRefresh();
+  p.claimedLevel++;const earned=p.claimedLevel===4?8:p.claimedLevel===3?5:3;coins+=earned;savePets();petRefresh();
   petMessage('성장 선물! 코인 '+earned+'개와 추억을 받았어요 ♡');reward();
 }
 function restartClass(el,cls,others=[]){
@@ -276,10 +293,11 @@ function petCare(amount,cost=0,x,y,snack=null){
   if(snack){p.satiety=petClamp(p.satiety+snack.food);p.mood=petClamp(p.mood+snack.mood);p.nextMessAt=Math.min(p.nextMessAt,Date.now()+20*60000)}
   else{p.mood=petClamp(p.mood+5)}
   p.bond=petClamp(old+amount);const gain=p.bond-old;
-  savePets();petRefresh();beep(snack?'win':'click');petReact(snack?'eat':'pat',x,y,snack,gain);
-  if(petLevel(p)>oldLevel){toast('♥ '+petName(petCharacter)+' 성장! '+PET_LEVELS[petLevel(p)-1].title);restartClass($('#petBody .pocket-sprite'),'pet-evolution')}
+  notePetCare(p,snack?'feed':'pat');savePets();petRefresh();beep(snack?'win':'click');petReact(snack?'eat':'pat',x,y,snack,gain);
+  announcePetGrowth(p,oldLevel);
   return true;
 }
+function announcePetGrowth(p,oldLevel){if(petLevel(p)>oldLevel){toast('♥ '+petName(petCharacter)+' 성장! '+PET_LEVELS[petLevel(p)-1].title);restartClass($('#petBody .pocket-sprite'),'pet-evolution')}}
 function petPat(x,y){
   const now=performance.now();if(now-petLastTouch<260)return;
   petLastTouch=now;petCare(3,0,x,y);

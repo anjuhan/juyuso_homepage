@@ -368,3 +368,64 @@
 .gacha-reveal{animation:gachaReveal .4s cubic-bezier(.18,.8,.3,1.12) both;animation-delay:calc(var(--reveal-order)*80ms)}.capsule-pop{animation:capsulePop .6s ease-out both}@keyframes gachaReveal{0%{opacity:0;transform:translateY(12px) scale(.8) rotate(-4deg)}100%{opacity:1;transform:none}}@keyframes capsulePop{0%{transform:rotate(12deg) scale(.9)}25%{transform:rotate(-22deg) scale(1.12)}50%{transform:rotate(8deg) scale(.98)}100%{transform:rotate(-12deg) scale(1)}}
 @media(max-width:480px){.gacha-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.gacha-card-name{font-size:10px}.gacha-machine{padding:8px}.gacha-result{padding:8px 5px}}
 @media(prefers-reduced-motion:reduce){.gacha-reveal,.capsule-pop{animation:none!important}}
+
+/* Incremental growth keeps both original malleable tiger illustrations. */
+.pet-room .pet-avatar-action{width:min(calc(66% * var(--pet-scale, .55)),calc(210px * var(--pet-scale, .55)));height:calc((100% - 69px) * var(--pet-scale, .55));transition:width .35s ease,height .35s ease}
+.pet-room .pet-shadow{width:calc(41% * var(--pet-scale,.55));transition:width .35s ease}
+.home-pet-card .pocket-sprite img{width:calc(100% * var(--pet-scale,.55));height:calc(100% * var(--pet-scale,.55));transition:width .35s ease,height .35s ease;align-self:center;justify-self:center}
+.pet-growth-today{display:grid;gap:5px;margin:2px 0 3px;padding:8px;border:1px solid #e2bed6;background:#fff;min-width:0;text-align:left}
+.pet-growth-today>strong{font:13px var(--pixel);color:#98628a}.growth-check{display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:center;gap:4px;font-size:12px;color:#6f6682}.growth-check i{font-style:normal;color:#a285ac}.growth-check b{font-weight:500;overflow-wrap:anywhere}.growth-check small{font-size:11px;text-align:right}.growth-check.done i,.growth-check.done small{color:#4f8a75}.growth-day-count{padding-top:4px;border-top:1px dashed #e3ccd9}
+@media(max-width:480px){.pet-room .pet-avatar-action{width:min(calc(72% * var(--pet-scale,.55)),calc(190px * var(--pet-scale,.55)))}.growth-check{font-size:11px}.growth-check small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.pet-room .pet-avatar-action,.home-pet-card .pocket-sprite img{transition:none}}
+
+
+/* Desktop / tablet: keep pixel typography but give every label a real line box. */
+@media (min-width: 781px) {
+  :root{
+    --pixel:Galmuri11,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    --pixel-title:Galmuri14,Galmuri11,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  }
+  .layout,.device,.bezel,.screen,.screen-content,.side,.side-card,.screen-content>*{min-width:0}
+  .home-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+  .hero-copy,.hero-copy>*{min-width:0;max-width:100%}
+  .hero-copy h1{line-height:1.24;letter-spacing:-.6px}
+  .hero-copy .subtitle{line-height:1.55}
+  .screen-content h2{line-height:1.4}
+  .screen-content h3,.screen-content h4{line-height:1.45}
+  .screen-content p,.screen-content li{word-break:keep-all;overflow-wrap:anywhere;line-height:1.72}
+  .section-title,.game-top,.prompt-head,.score-row,.home-pets-title{flex-wrap:wrap;row-gap:7px}
+  .section-title h2,.section-title small,.game-top h3,.prompt-head>div{min-width:0;overflow-wrap:anywhere}
+  .section-title small{line-height:1.5}
+  .nav-item{line-height:1.5;white-space:normal;min-height:65px}
+  .nav-item span{line-height:1.2}
+  .pixel-btn,.filter button{line-height:1.5;white-space:normal;overflow-wrap:anywhere;min-width:0}
+  .profile-grid,.game-grid,.player-pairs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .profile-panel,.game-card,.player-pair,.relationship>div,.story-stage>div,.chapter>div,.player-banner>div,.player-id>div,.main-pair>div,.dialogue-strip p{min-width:0;overflow-wrap:anywhere}
+  .relationship{grid-template-columns:95px minmax(0,1fr)}
+  .chapter{grid-template-columns:92px minmax(0,1fr)}
+  .arcade-card-title{align-items:baseline;flex-wrap:wrap}
+  .arcade-card-title h3{min-width:0;overflow-wrap:anywhere;line-height:1.5}
+  .arcade-card-title>span{line-height:1.5}
+  .game-record,.cart-name,.cart-sub,.side-label,.label,.room-caption{line-height:1.5;overflow-wrap:anywhere}
+  .cartridge>div,.cartridge>span:not(.cart-icon){min-width:0;overflow-wrap:anywhere}
+  .side-label{flex-wrap:wrap}
+  .player-banner h2{line-height:1.18}
+  .player-group>h3{line-height:1.5}
+  .pet-bubble{white-space:normal;width:max-content;max-width:85%;line-height:1.45;overflow-wrap:anywhere}
+  .pet-care-actions .pixel-btn{white-space:normal;line-height:1.5}
+  .pet-tab b,.pet-tab span,.home-pet-level,.home-pet-name b,.home-pet-call{line-height:1.5;overflow-wrap:anywhere}
+  .care-meter{grid-template-columns:minmax(68px,max-content) minmax(0,1fr) 28px}
+  .home-pet-meters .care-meter{grid-template-columns:18px minmax(0,1fr) 22px}
+  .arcade-hud small,.arcade-hud strong{line-height:1.5;overflow-wrap:anywhere}
+  .game-view,.gacha-display,.gacha-result,.pet-growth-today{min-width:0}
+  .gacha-actions{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+  .dialog-head,.dialog-detail{flex-wrap:wrap}
+  .dialog-head>*,.dialog-detail>*{min-width:0;overflow-wrap:anywhere}
+}
+@media (min-width:781px) and (max-width:1050px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:20px}
+  .side{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .cartridges{grid-row:span 2}
+  .save-card{align-self:start}
+  .home-hero{min-height:0;gap:18px}
+}
