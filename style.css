@@ -289,7 +289,7 @@
 .home-pet-scene{display:flex;align-items:center;min-height:68px;gap:5px;background:linear-gradient(#edf4fb 0 76%,#e0e9f3 76%);border:1px solid #d6e2ef;padding:3px 4px}
 .yuri .home-pet-scene{background:linear-gradient(#f4edf7 0 76%,#e8deee 76%);border-color:#e5dbe9}
 .pocket-sprite{display:grid;place-items:center;min-width:0;min-height:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.pocket-sprite img,.pocket-sprite canvas{display:block;width:100%;height:100%;min-height:0;object-fit:contain;image-rendering:pixelated;user-select:none;pointer-events:none;filter:drop-shadow(0 2px 0 #6b779020)}
+.pocket-sprite img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;image-rendering:auto;user-select:none;pointer-events:none;filter:drop-shadow(0 2px 0 #6b779020)}
 .home-pet-scene .pocket-sprite{height:64px;width:58px;flex:0 0 58px;transform-origin:50% 95%;animation:pocketIdle 2s steps(2,end) infinite}
 .home-pet-call{flex:1;min-width:0;font:12px/1.38 var(--pixel);overflow-wrap:break-word;color:#6b6c8d;background:#fff9fd;border:1px solid #c7b7d2;padding:5px 4px;box-shadow:1px 1px #e1d5e7}
 .home-pet-card.needy .home-pet-call{color:#a74a72;border-color:#d497b5;box-shadow:1px 1px #efc5d9;animation:petCall 1.6s steps(2,end) infinite}
@@ -315,7 +315,7 @@
 .pet-growth .pet-reward-btn{justify-self:start;min-height:35px;margin-top:3px}
 .pet-body{animation:pocketIdle 2s steps(2,end) infinite}
 .pet-body .pocket-sprite{width:100%;height:100%}
-.pet-body .pocket-sprite canvas{object-position:center bottom}
+.pet-body .pocket-sprite img{object-position:center bottom}
 .pet-room.pet-needy .pet-body:not(.pet-munch):not(.pet-wag):not(.pet-nuzzle){animation:pocketSad 2.6s steps(2,end) infinite;filter:saturate(.82)}
 .pet-night{position:absolute;inset:0;pointer-events:none;z-index:4;background:#1e2d6652;display:none;color:#fff6ca}
 .pet-night span{position:absolute;right:13px;top:7px;font-size:28px}
@@ -353,3 +353,18 @@
 .comic-page figcaption{padding:6px 9px;color:#55719a;background:#f1f7ff;font:11px var(--pixel);text-align:center;border-bottom:1px solid #c8d8e9}
 #artDialog .comic-page img{display:block;width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain;image-rendering:auto}
 @media(max-width:480px){#artDialog.comic-reading[open]{width:97vw;max-width:97vw;max-height:94vh;max-height:94dvh}#artDialog.comic-reading .art-preview{padding:3px}#artDialog.comic-reading .dialog-detail{gap:4px;padding:7px 5px}#artDialog.comic-reading .dialog-detail p{font-size:11px}}
+
+/* Full-resolution pet artwork and original gacha cabinet. */
+.gacha-machine{border:2px solid #9cb7d7;background:#eaf4ff;padding:12px;margin:0 0 14px;box-shadow:3px 3px #d5e4f2;text-align:center}
+.gacha-display{position:relative;overflow:hidden;padding:17px 12px;background:repeating-linear-gradient(0deg,#f5faff 0 16px,#e9f2fb 16px 17px);border:2px solid #b8cde4;display:grid;justify-items:center;gap:8px}
+.gacha-display h3{font-family:var(--pixel);font-size:19px;color:#345d92;margin:0}.gacha-display p{font-size:13px;color:#597798;margin:0}
+.gacha-spark{position:absolute;color:#7ea2d5;font-size:29px;top:28px}.gacha-spark.left{left:15%}.gacha-spark.right{right:15%;top:48px;color:#c67ca2}
+.gacha-capsule{width:104px;height:104px;position:relative;border:4px solid #5276a4;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#fff 4%,#e7f1ff 38%,#bfd4f0 49%,#f1a7c9 50%,#f5d4e8 100%);box-shadow:0 6px 0 #b6cce6;display:grid;place-items:center;transform:rotate(-12deg)}
+.gacha-capsule::after{content:"";position:absolute;top:48%;left:0;width:100%;height:5px;background:#5276a4}.gacha-capsule i{width:22px;height:10px;border-radius:50%;background:#fff;position:absolute;top:14px;left:12px;transform:rotate(-35deg)}.gacha-capsule b{font-size:37px;z-index:1;background:#fff;border:3px solid #5276a4;border-radius:50%;width:50px;height:50px;display:grid;place-items:center;color:#d283af;line-height:1}
+.gacha-progress{display:flex;justify-content:space-between;width:100%;gap:8px;font-size:12px;color:#4f6c91;font-family:var(--pixel);margin-top:4px}.gacha-meter{width:100%;height:11px;border:1px solid #a6bfe0;background:#fff;overflow:hidden}.gacha-meter i{display:block;height:100%;background:repeating-linear-gradient(90deg,#80a2d4 0 7px,#a1bee6 7px 9px);transition:width .3s}
+.gacha-actions{display:grid;grid-template-columns:1fr 1.35fr;gap:9px;margin:12px 0 6px}.gacha-actions button{min-height:46px}.gacha-actions button:disabled{opacity:.4;cursor:default}.gacha-complete{color:#a94f80;font-weight:bold;margin:8px 0}
+.gacha-result{padding:12px 9px;border:2px solid #c3d4e8;background:#f9fcff;margin-bottom:12px}.gacha-result h3{font-family:var(--pixel);font-size:18px;margin:0 0 12px;color:#426ba4;text-align:center}
+.gacha-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.gacha-card{background:white;border:2px solid #9db7db;padding:0;min-width:0;text-align:left;cursor:pointer;box-shadow:2px 2px #d2e1f1}.gacha-card:hover,.gacha-card:focus-visible{border-color:#d78eae;box-shadow:2px 2px #f1bfda}.gacha-art{width:100%;aspect-ratio:1;display:grid;place-items:center;position:relative;background:#eef4ff;padding:4px}.gacha-art img{width:100%;height:100%;object-fit:contain;min-height:0}.gacha-card-name{font-size:11px;padding:5px 4px;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:#355781}.gacha-stamp{position:absolute;bottom:3px;right:3px;padding:3px 4px;color:#fff;background:#ca709d;font:10px var(--pixel)}.gacha-art .comic-page-badge{top:3px;left:3px;padding:2px 3px;font-size:10px}.gacha-result .caption-note{margin:10px 0 0;text-align:center}
+.gacha-reveal{animation:gachaReveal .4s cubic-bezier(.18,.8,.3,1.12) both;animation-delay:calc(var(--reveal-order)*80ms)}.capsule-pop{animation:capsulePop .6s ease-out both}@keyframes gachaReveal{0%{opacity:0;transform:translateY(12px) scale(.8) rotate(-4deg)}100%{opacity:1;transform:none}}@keyframes capsulePop{0%{transform:rotate(12deg) scale(.9)}25%{transform:rotate(-22deg) scale(1.12)}50%{transform:rotate(8deg) scale(.98)}100%{transform:rotate(-12deg) scale(1)}}
+@media(max-width:480px){.gacha-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.gacha-card-name{font-size:10px}.gacha-machine{padding:8px}.gacha-result{padding:8px 5px}}
+@media(prefers-reduced-motion:reduce){.gacha-reveal,.capsule-pop{animation:none!important}}
