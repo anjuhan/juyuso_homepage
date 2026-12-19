@@ -161,3 +161,115 @@
 .pet-choice span{color:#b66e9d}
 .pet-message{text-align:center;font-size:14px;margin:0}
 @media(max-width:480px){.route-tabs .pixel-btn{font-size:12px}.route-intro{padding:10px}.route-intro h3{font-size:18px}.rescue-map span{font-size:10px}.narrative .story-stage{display:block}.narrative .story-stage img{display:block;width:100%;height:110px;max-height:110px;object-fit:contain;margin-bottom:8px}.narrative .story-stage h3{font-size:19px}.arcade-ready,.arcade-result{padding:12px}.arcade-hud small{font-size:10px}.arcade-hud strong{font-size:17px}#arcLife{font-size:14px}.catch-grid{gap:5px}.catch-cell{max-height:90px}.catch-cell img{max-height:74px}.arc-donut-grid img{height:83px}.pet-choice img{height:86px}.pet-duo img{height:50px}.pet-launch h3{font-size:16px}.game-record{font-size:10px}.arcade-card-title h3{font-size:14px}.arcade-card-title>span{font-size:10px}}
+
+/* Pocket care room — original interactive sprite scene */
+.bgm-toggle{white-space:nowrap;font-family:var(--pixel);font-size:13px;padding:8px 10px;border:2px solid #a2b9d4;background:#e9f2ff;box-shadow:2px 2px #b2c7db;color:#3e5c83}
+.bgm-toggle.music-loaded{background:#f7e3f0;border-color:#c6a1bb}
+.bgm-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);align-items:center;gap:12px;margin:0 0 15px;padding:12px;border:2px solid #a2b9d4;background:#f3f8ff;box-shadow:3px 3px #c7d9ea}
+.bgm-panel h3{font:400 19px/1.4 var(--pixel);margin:4px 0;color:#476994}
+.bgm-panel p{font-size:13px;line-height:1.55;margin:5px 0 8px}
+.bgm-panel a{font-size:13px;color:#456b9f}
+.bgm-panel .bgm-controls{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.bgm-panel iframe{width:100%;aspect-ratio:16/9;min-height:200px;border:1px solid #a0b9d6;background:#293750}
+.pet-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pet-tab{display:grid;grid-template-columns:39px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;padding:7px 9px;background:#e9f2ff;border:2px solid #a8bfdc;color:#3f608b}
+.pet-tab img{grid-row:span 2;width:39px;height:42px;object-fit:contain}
+.pet-tab b{font:400 15px/1.3 var(--pixel)}
+.pet-tab span{color:#ab6796;font:12px/1.4 var(--pixel)}
+.pet-tab.active{background:#fae6f0;border-color:#cb9cba;box-shadow:inset 0 -3px 0 #efc8dd}
+.pet-room{position:relative;height:clamp(260px,44vw,320px);border:2px solid #90abcc;border-radius:4px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#dce9fa 0 72%,#ccd9ec 72%);user-select:none}
+.pet-room.yuri{background:linear-gradient(180deg,#e6e0f6 0 72%,#d4cce9 72%);border-color:#b4a4cb}
+.pet-wall{position:absolute;inset:0 0 28%;background-image:linear-gradient(90deg,#ffffff65 1px,transparent 1px),linear-gradient(#ffffff60 1px,transparent 1px);background-size:13px 13px;pointer-events:none}
+.pet-wall span{position:absolute;color:#fff8ff;font-family:var(--pixel);font-size:27px;text-shadow:1px 1px #aac2dd}
+.pet-wall span:nth-child(1){left:10%;top:20%}.pet-wall span:nth-child(2){right:12%;top:13%}.pet-wall span:nth-child(3){left:20%;top:64%}
+.pet-floor{position:absolute;bottom:0;height:28%;width:100%;background:repeating-linear-gradient(90deg,#c6d5e9 0 27px,#dbe6f4 27px 29px);border-top:3px solid #a5b9d2;pointer-events:none}
+.yuri .pet-floor{background:repeating-linear-gradient(90deg,#d0c6e6 0 27px,#e1d9ec 27px 29px);border-color:#b2a2cc}
+.pet-room-name{position:absolute;top:8px;left:10px;color:#6384ab;font:11px/1.5 var(--pixel)}
+.pet-bubble{position:absolute;z-index:5;top:25px;left:50%;transform:translateX(-50%);min-width:72px;max-width:85%;white-space:nowrap;text-align:center;background:#fffafd;border:2px solid #9eb5d5;padding:5px 12px;color:#ac6e99;font:15px/1.3 var(--pixel);box-shadow:2px 2px #bcd1e6;pointer-events:none}
+.pet-bubble:after{content:"";position:absolute;left:calc(50% - 5px);bottom:-7px;width:8px;height:8px;border-right:2px solid #9eb5d5;border-bottom:2px solid #9eb5d5;background:#fffafd;transform:rotate(45deg)}
+.pet-shadow{position:absolute;bottom:13px;left:50%;width:41%;height:13px;border-radius:50%;background:#8299b755;transform:translateX(-50%);filter:blur(2px);animation:petShadow 2.7s ease-in-out infinite}
+.pet-avatar-action{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:min(66%,210px);height:calc(100% - 69px);padding:0;border:0;background:transparent;display:grid;place-items:center;touch-action:none;cursor:grab;outline-offset:3px}
+.pet-avatar-action:active{cursor:grabbing}
+.pet-body{height:100%;width:100%;display:grid;place-items:end center;transform-origin:50% 95%;animation:petIdle 2.7s ease-in-out infinite;pointer-events:none}
+.pet-body img{width:100%;height:100%;min-height:0;object-fit:contain;filter:drop-shadow(0 3px 1px #859dbb40);pointer-events:none;user-select:none;-webkit-user-drag:none}
+.pet-mouth-marker{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);border:2px dashed #ed83ba;border-radius:50%;width:38px;height:38px;display:none;place-items:center;background:#fff7;box-shadow:0 0 0 3px #fff8;color:#ca6fa0;pointer-events:none}
+.feeding .pet-mouth-marker{display:grid;animation:feedPulse 1.1s ease-in-out infinite}
+.drag-over .pet-avatar-action{filter:drop-shadow(0 0 5px #eb91be);outline:2px dashed #d77ba8;outline-offset:1px;border-radius:18px}
+.pet-particles{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.pet-particle{position:absolute;color:#e17baa;font:22px/1 var(--pixel);text-shadow:1px 1px #fff;opacity:0;animation:petFloat .82s ease-out forwards}
+.pet-bite{position:absolute;left:50%;top:62%;font-size:31px;animation:petBite .6s ease-in forwards}
+.pet-body.pet-wag{animation:petWag .72s ease-out both}
+.pet-body.pet-nuzzle{animation:petNuzzle .75s ease-out both}
+.pet-body.pet-munch{animation:petMunch .72s ease-in-out both}
+.pet-bubble.bubble-pop{animation:bubblePop .35s ease-out}
+.pet-affection{margin:0}
+#petLoveBar{transition:width .3s ease}
+.pet-message{min-height:42px;line-height:1.6;background:#f7faff;border:1px solid #b8cce1;padding:7px 8px;color:#516687;text-align:center}
+.pet-pantry{padding:9px;border:2px solid #a6bfdc;background:#f3f7ff}
+.pet-pantry-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}
+.pet-pantry-head b{font:400 14px/1.3 var(--pixel);color:#426491}
+.pet-pantry-head span{font-size:11px;color:#6d7d95;text-align:right}
+.snack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.snack-item{display:grid;justify-items:center;gap:4px;min-width:0;border:2px solid #b0c6e1;background:#fff9fc;color:#4e698e;padding:7px 3px;cursor:grab;touch-action:none;user-select:none}
+.snack-item:active{cursor:grabbing}
+.snack-item[aria-pressed="true"]{background:#f9deee;border-color:#d68bb7;box-shadow:inset 0 -3px 0 #ebbeda}
+.snack-item:disabled{opacity:.48;cursor:default}
+.snack-icon{font-size:31px;line-height:1.15;pointer-events:none}
+.snack-item b{font:400 13px/1.2 var(--pixel);pointer-events:none}
+.snack-item small{font-size:11px;pointer-events:none}
+.snack-help{font-size:12px;color:#6780a3;margin:8px 0 0;text-align:center;min-height:19px}
+.snack-ghost{position:fixed;z-index:9999;transform:translate(-50%,-125%);font-size:42px;pointer-events:none;filter:drop-shadow(2px 3px 2px #57617c66);line-height:1}
+@keyframes petIdle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.018,.993)}}
+@keyframes petShadow{0%,100%{transform:translateX(-50%) scaleX(1)}50%{transform:translateX(-50%) scaleX(.91);opacity:.75}}
+@keyframes petWag{0%,100%{transform:rotate(0) translateY(0)}17%{transform:rotate(-6deg) translateY(-8px) scale(1.035)}37%{transform:rotate(6deg) translateY(-11px)}62%{transform:rotate(-3deg) translateY(-4px)}}
+@keyframes petNuzzle{0%,100%{transform:translateX(0) rotate(0)}25%,65%{transform:translateX(-7px) rotate(-5deg) scale(1.02)}45%{transform:translateX(3px) rotate(2deg)}}
+@keyframes petMunch{0%,100%{transform:scale(1)}15%,45%,75%{transform:scale(1.035,.94) translateY(2px)}30%,60%{transform:scale(.985,1.035) translateY(-3px)}}
+@keyframes petFloat{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.7)}}
+@keyframes petBite{0%{transform:translate(-50%,45px) scale(1.1);opacity:1}55%{transform:translate(-50%,-3px) scale(.8);opacity:1}100%{transform:translate(-50%,-8px) scale(.1);opacity:0}}
+@keyframes feedPulse{50%{box-shadow:0 0 0 7px #f2c0dc55}}
+@keyframes bubblePop{0%{transform:translateX(-50%) scale(.8)}60%{transform:translateX(-50%) scale(1.12)}100%{transform:translateX(-50%) scale(1)}}
+/* Feedback animations for the quick arcade */
+.arcade-field{position:relative;overflow:hidden;transition:border-color .12s,background .12s}
+.arcade-field.arcade-success{border-color:#76acc4;background:#e5f6fc}
+.arcade-field.arcade-fail{border-color:#d792b6;background:#fceaf3}
+.catch-cell{position:relative;overflow:hidden;background:linear-gradient(180deg,#dbe9f7 0 80%,#c7d9ea 81%);touch-action:manipulation}
+.catch-cell.catch-target{box-shadow:inset 0 -4px #e8bed7;background:#f8e2ee}
+.catch-target img{animation:catchAppear .16s cubic-bezier(.2,.9,.3,1.15) both;transform-origin:50% 100%}
+.catch-hit img{animation:catchHit .19s ease-out both}
+.arc-wrong{animation:arcShake .23s ease-out both}
+.arc-float{position:absolute;z-index:8;pointer-events:none;font:400 24px/1 var(--pixel);text-shadow:2px 2px #fff;white-space:nowrap;animation:arcFloat .38s ease-out forwards}
+.arc-float.positive{color:#d56ea4}.arc-float.negative{color:#b35387}
+.order-arrive{animation:orderIn .19s ease-out both}
+.order-served{background:#e9f9f2;border-color:#92bdb1}
+.donut-served img{animation:donutServe .25s ease-out both}
+.arc-donut-grid button{touch-action:manipulation}
+#arcScore.score-pop,#arcCombo.score-pop{animation:scorePop .28s ease-out both}
+#arcLife.life-shake{animation:arcShake .25s ease-out both}
+.court-motion{position:relative;height:132px;background:linear-gradient(180deg,#e0effb 0 75%,#c1d0e4 75%);border:1px solid #a6bddc;overflow:hidden;display:block}
+.court-motion img{position:absolute;bottom:8px;left:1%;height:90%;width:56%;object-fit:contain;animation:playerReady 1.5s ease-in-out infinite}
+.court-line{position:absolute;inset:75% 0 0;border-top:2px solid #fff;background:repeating-linear-gradient(90deg,transparent 0 24px,#ffffff80 25px 26px)}
+.court-hoop{position:absolute;top:15%;left:77%;width:19%;height:80%;pointer-events:none}
+.court-hoop i{position:absolute;left:48%;top:0;height:27px;width:42px;transform:translateX(-50%);border:3px solid #7594bc;background:#fff9fc;box-shadow:2px 2px #a4b8d1}
+.court-hoop b{position:absolute;left:48%;top:24px;width:40px;height:8px;border:3px solid #bc819d;border-radius:50%;background:#fff3;transform:translateX(-50%);z-index:2}
+.court-hoop em{position:absolute;left:48%;top:30px;width:34px;height:26px;transform:translateX(-50%);border:1px solid #9ab1cf;border-top:0;border-radius:0 0 50% 50%;background:repeating-linear-gradient(55deg,transparent 0 6px,#96adc8 7px 8px),repeating-linear-gradient(-55deg,transparent 0 6px,#96adc8 7px 8px)}
+.court-hoop:after{content:"";position:absolute;top:57px;bottom:0;left:48%;width:4px;background:#7892b7}
+.court-ball{position:absolute;z-index:5;left:42%;top:65%;font-size:25px;line-height:1;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(1px 2px #647b9150)}
+.court-ball.ball-goal{animation:ballGoal .44s linear forwards}
+.court-ball.ball-miss{animation:ballMiss .44s linear forwards}
+.court-hoop.hoop-swish em{animation:netSwish .4s ease-out .12s both}
+.arcade-result{animation:resultIn .28s ease-out}
+@keyframes catchAppear{0%{transform:translateY(55%) scale(.76);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+@keyframes catchHit{40%{transform:scale(1.13,.85)}100%{transform:translateY(14%) scale(.65);opacity:.1}}
+@keyframes arcShake{0%,100%{transform:translateX(0)}25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+@keyframes arcFloat{0%{opacity:.2;transform:translate(-50%,0) scale(.75)}18%{opacity:1;transform:translate(-50%,-5px) scale(1.12)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-31px) scale(.9)}}
+@keyframes orderIn{0%{opacity:.2;transform:translateY(-10px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes donutServe{45%{transform:translateY(-8px) scale(1.09)}100%{transform:translateY(-23px) scale(.7);opacity:.15}}
+@keyframes scorePop{45%{transform:scale(1.25);color:#cf70a2}100%{transform:scale(1)}}
+@keyframes playerReady{50%{transform:translateY(-3px)}}
+@keyframes ballGoal{0%{left:42%;top:65%;transform:translate(-50%,-50%) rotate(0)}43%{left:66%;top:4%;transform:translate(-50%,-50%) rotate(160deg)}68%{left:86%;top:32%;transform:translate(-50%,-50%) rotate(240deg)}100%{left:86%;top:68%;transform:translate(-50%,-50%) rotate(360deg);opacity:.2}}
+@keyframes ballMiss{0%{left:42%;top:65%;transform:translate(-50%,-50%) rotate(0)}46%{left:69%;top:14%;transform:translate(-50%,-50%) rotate(160deg)}70%{left:75%;top:33%}100%{left:58%;top:92%;transform:translate(-50%,-50%) rotate(300deg);opacity:.2}}
+@keyframes netSwish{50%{transform:translateX(-50%) scaleY(1.2) rotate(5deg)}}
+@keyframes resultIn{0%{opacity:.4;transform:scale(.97)}100%{opacity:1;transform:scale(1)}}
+@media(max-width:620px){.bgm-panel{grid-template-columns:1fr}.bgm-panel iframe{max-width:100%;min-height:200px}.bgm-toggle,.sound{font-size:11px;padding:6px 7px}.header-right{gap:6px}.edition{display:none}}
+@media(max-width:480px){.pet-room{height:272px}.pet-avatar-action{width:min(72%,190px)}.pet-tab{padding:6px;column-gap:5px}.pet-tab img{width:34px;height:39px}.pet-bubble{font-size:13px}.pet-message{font-size:13px}.snack-icon{font-size:28px}.pet-pantry-head span{font-size:10px}.court-motion{height:113px}.court-hoop i{width:35px}.court-hoop b{width:33px}.court-hoop em{width:28px}.court-ball{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.pet-body,.pet-shadow,.pet-mouth-marker,.court-motion img,.catch-target img,.order-arrive{animation:none}.pet-particle,.pet-bite,.arc-float{animation-duration:.15s}.pet-body.pet-wag,.pet-body.pet-nuzzle,.pet-body.pet-munch,.pet-bubble.bubble-pop{animation:none}.court-ball.ball-goal,.court-ball.ball-miss,.court-hoop.hoop-swish em,.catch-hit img,.donut-served img,.arc-wrong,.score-pop,.life-shake{animation-duration:.15s}}
