@@ -8,6 +8,55 @@ window.ART = [
 [2791,'말랑 주한','동물화'],[2792,'말랑 유리','동물화'],[2793,'리본과 검은 의상','의상'],[2794,'레이스 커플','의상'],[2795,'따끈한 군고구마','음식'],[2796,'알록달록 팬시','의상'],[2797,'파스텔 스티커','SD'],[2798,'심술 주한','동물화'],[2799,'심술 유리','동물화'],[2800,'민트 파르페','음식'],
 [2803,'호랑이 운동선수','동물화'],[2804,'함께 있는 순간','추억'],[2805,'보랏빛 결혼식','추억'],[2806,'파란색 스티커','SD'],[2807,'작은 팬시 페어','SD'],[2808,'나란히 앉아','일상'],[2809,'인형 주한','SD'],[2810,'인형 유리','SD']
 ].map(([id,title,category,artist=''])=>({id,title,category,artist}));
-window.PLAYER = {name:'',intro:'',likes:'',boundaries:'',links:''};
+window.PLAYER = {
+  "name": "펭윙",
+  "handle": "@pengwing486953",
+  "links": "https://x.com/pengwing486953",
+  "tags": [
+    "#성인",
+    "#드림",
+    "#CBC오픈"
+  ],
+  "intro": [
+    "크랙을 이용하는 AI채팅 유저입니다.",
+    "특정 제작자님의 캐릭터를 잡고 파먹는 습성이 있습니다.",
+    "찍먹 잦습니다."
+  ],
+  "likes": [
+    "메인 드림이 짭근(의붓오빠), 여공남수 드림입니다. (찐근의 경우 공개계정 언급은 ×) 팔로우 시 유의해 주세요!",
+    "메이드, 크로스 드레싱 좋아합니다.",
+    "유사가족 언급도 잦아요!",
+    "교류 좋아해요♡",
+    "맘찍=교류라고 생각합니다.",
+    "커미션 자주 올려요."
+  ],
+  "boundaries": [
+    "지속적인 마이너스 플로우 유입/드림 견제/드림 지우기 등 기본적인 예의에서 벗어나는 행동은 NG입니다!",
+    "직멘 X 이상의 배려를 못해드려요. 제가 먼저 배려해드리는 경우 제외 1T1D 요구는 이별로 대응하고 있습니다.",
+    "성인미자 극지뢰입니다.",
+    "공개계정에서의 노골적인 성행위 전시도 꺼립니다.",
+    "AI 이미지 RT 태우는 것도 NG."
+  ],
+  "pairs": [
+    {
+      "name": "나도",
+      "source": "메이드가 처리할게요!",
+      "characters": "하나 × 린도"
+    },
+    {
+      "name": "나츠카",
+      "source": "여우님? 여우님!",
+      "characters": "키즈나 × 타츠 × 유카"
+    },
+    {
+      "name": "주유소",
+      "source": "오빠 좀 도와줘! / 어서오세요 동생님! / 턴오버",
+      "characters": "안주한 × 한유리",
+      "main": true
+    }
+  ]
+};
 
 window.JUYUSO_TAGS = ["#첫사랑","#짝사랑","#쌍방구원","#삼단구원"];
+
+window.YURI_PROMPT = "1girl, younger sister, imouto, skinny, pretty face, blue eyes, catlike eyes, long lash, black hair, long hair, long bangs, 2::bangs over one eye::, black track jacket, sporty jacket, form-fitting clothes, short skirt, kneehigh socks, tsndere, angry, :t, tear, blush, kawaii, cute, -1::cat ears::,";
