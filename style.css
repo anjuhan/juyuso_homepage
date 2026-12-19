@@ -37,3 +37,9 @@
 @media(max-width:480px){
   .hotspot.h1,.hotspot.h2{min-width:56px;min-height:30px;padding:4px 7px;font-size:15px}
 }
+
+/* Story keywords */
+.juyuso-tags{display:flex;flex-wrap:wrap;gap:5px 6px;margin:10px 0 13px}
+.juyuso-tags span{border:1px solid #b9cce3;background:#f7faff;color:#385f9a;font:400 12px/1.4 var(--pixel);padding:4px 6px;white-space:nowrap}
+.hero-copy .juyuso-tags{margin-top:-7px;margin-bottom:17px}
+@media(max-width:480px){.hero-copy .juyuso-tags{justify-content:center;margin-top:0}.juyuso-tags span{font-size:11px;padding:4px 5px}}
