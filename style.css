@@ -341,3 +341,15 @@
 @media(max-width:480px){.home-pets{padding:6px;margin-bottom:14px}.home-pet-card{padding:5px;gap:3px}.home-pet-scene{min-height:56px;padding:2px;gap:3px}.home-pet-scene .pocket-sprite{height:52px;width:44px;flex-basis:44px}.home-pet-call{font-size:11px;padding:3px}.home-pets-title strong{font-size:13px}.home-pets-title small{font-size:10px}.home-pet-name b{font-size:12px}.pet-care-actions .pixel-btn{font-size:12px}.pet-mess{font-size:16px;right:4%}.pet-growth #petStage{font-size:12px}.snack-item b{font-size:12px}.snack-item small{font-size:10px}}
 @media(max-width:350px){.home-pet-scene{flex-direction:column;align-items:center}.home-pet-call{width:100%;text-align:center}.pet-care-actions .pixel-btn{font-size:10px}.pet-pantry .snack-icon{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.home-pet-scene .pocket-sprite,.home-pet-card.needy .home-pet-call,.home-pet-card.sleep .pocket-sprite,.pet-body,.pet-room.pet-needy .pet-body,.pet-sleeping .pet-body,.pet-night b,.pet-mess,.pet-evolution{animation:none}}
+
+/* COMIC BOOK — each story is a single album collectible. */
+.comic-page-badge{position:absolute;top:6px;left:6px;color:#f5f9ff;background:#426ba4;border:1px solid #fff;box-shadow:1px 1px 0 #7d98b9;font:12px var(--pixel);padding:4px 6px;z-index:1}
+#artDialog.comic-reading[open]{display:flex;flex-direction:column;width:min(94vw,850px);max-width:94vw;max-height:92vh;max-height:92dvh}
+#artDialog.comic-reading .dialog-head,#artDialog.comic-reading .dialog-detail{flex:none}
+#artDialog.comic-reading .art-preview{display:block;min-height:0;flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;background:#e4edf6;padding:8px}
+.comic-pages{width:100%;max-width:800px;margin:0 auto}
+.comic-page{margin:0 0 14px;background:#fff;border:1px solid #bbcde1}
+.comic-page:last-child{margin-bottom:0}
+.comic-page figcaption{padding:6px 9px;color:#55719a;background:#f1f7ff;font:11px var(--pixel);text-align:center;border-bottom:1px solid #c8d8e9}
+#artDialog .comic-page img{display:block;width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain;image-rendering:auto}
+@media(max-width:480px){#artDialog.comic-reading[open]{width:97vw;max-width:97vw;max-height:94vh;max-height:94dvh}#artDialog.comic-reading .art-preview{padding:3px}#artDialog.comic-reading .dialog-detail{gap:4px;padding:7px 5px}#artDialog.comic-reading .dialog-detail p{font-size:11px}}
