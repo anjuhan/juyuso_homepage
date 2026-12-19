@@ -4,14 +4,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>주유소 ♡ POCKET</title>
 <meta name="description" content="주한유리소중해♡, 두 사람의 작은 도트 월드">
-<link rel="stylesheet" href="style.css?v=20261219-arcade">
+<link rel="stylesheet" href="style.css?v=20261219-pocketmotion">
 </head>
 <body>
 <div class="page">
 <header class="masthead">
   <a href="#home" class="brand" aria-label="주유소 홈"><span class="pixel-heart">♥</span><span>JUYU<span class="brand-pink">SO</span><small>POCKET WORLD</small></span></a>
-  <div class="header-right"><span class="edition">PERSONAL FAN HOME</span><button class="sound" id="sound" type="button" aria-pressed="false">♪ <span>OFF</span></button></div>
+  <div class="header-right"><span class="edition">PERSONAL FAN HOME</span><button class="bgm-toggle" id="bgmToggle" type="button" aria-expanded="false" aria-controls="bgmPanel">♫ BGM</button><button class="sound" id="sound" type="button" aria-pressed="false" aria-label="게임 효과음">FX <span>OFF</span></button></div>
 </header>
+<section id="bgmPanel" class="bgm-panel" hidden aria-label="배경 음악"><div><div class="label">♫ NOW PLAYING · BGM</div><h3>오빠야</h3><p>영상의 재생 버튼을 눌러 음악을 들어 보세요.</p><div class="bgm-controls"><button type="button" class="pixel-btn" id="bgmStart">음악 켜기</button><button type="button" class="pixel-btn secondary" id="bgmStop" hidden>음악 끄기</button><a href="https://youtu.be/OmjN_b07syo?si=uaE-eDpxc1GCIkVW" target="_blank" rel="noopener noreferrer">YouTube 원본 ↗</a></div></div><iframe id="bgmFrame" title="오빠야 — YouTube 음악 재생" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe></section>
 <div class="layout">
 <main class="device" aria-label="주유소 휴대용 게임기">
 <div class="device-top"><span><i class="power-led"></i> POWER</span><span class="device-logo">JUYU<span>♡</span>POCKET</span><button class="power-switch" id="power" aria-label="게임기 전원" aria-pressed="true"><span></span></button></div>
@@ -46,5 +47,5 @@
 </div>
 <dialog id="artDialog"><div class="dialog-head"><strong id="dialogTitle"></strong><button id="closeDialog" aria-label="닫기">×</button></div><div class="art-preview"><img id="dialogImage" alt=""></div><div class="dialog-detail"><button id="prevArt" aria-label="이전 그림">◀</button><p id="dialogCaption"></p><button id="nextArt" aria-label="다음 그림">▶</button></div></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="data.js"></script><script src="app.js?v=20261219-arcade"></script>
+<script src="data.js"></script><script src="app.js?v=20261219-pocketmotion"></script>
 </body></html>
