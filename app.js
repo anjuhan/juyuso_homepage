@@ -204,8 +204,8 @@ function petCareAction(kind){
     if(p.clean>=99&&!p.mess){petMessage('이미 깨끗한 방이에요!');return}
     const gain=p.mess||p.clean<85?2:0;p.clean=100;p.mess=0;p.mood=petClamp(p.mood+5);p.bond=petClamp(p.bond+gain);
     petMessage(name+'의 방이 반짝반짝! 기분도 좋아졌어요.');petBurst('eat');beep('win');
-  }else if(isPetAsleep(p)){p.sleepUntil=0;petMessage(name+'가 눈을 비비며 일어났어요!');beep()}
-  else{p.sleepUntil=Date.now()+6*HOUR;cancelPetDrag();selectSnack(null);petMessage('불을 끄고 '+name+'를 재웠어요. 자는 동안 기분이 회복돼요.');beep()}
+  }else if(isPetAsleep(p)){p.sleepUntil=0;petMessage((petCharacter==='juhan'?'주한이가':'유리가')+' 눈을 비비며 일어났어요!');beep()}
+  else{p.sleepUntil=Date.now()+6*HOUR;cancelPetDrag();selectSnack(null);petMessage('불을 끄고 '+(petCharacter==='juhan'?'주한이를':'유리를')+' 재웠어요. 자는 동안 기분이 회복돼요.');beep()}
   savePets();petRefresh();
 }
 function claimGrowthReward(){
