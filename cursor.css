@@ -1,0 +1,68 @@
+/* User-supplied JUYUSO animated cursor commission. Native PNG fallbacks. */
+@media (any-hover: hover) and (any-pointer: fine) {
+  :root {
+    --juyuso-cursor-kind: default;
+    cursor: url("cursor-web/default.png") 0 0, auto;
+  }
+  :is(a[href], button, [role="button"], summary, select, label[for], .tile, .gacha-card) {
+    --juyuso-cursor-kind: pointer;
+    cursor: url("cursor-web/pointer.png") 0 0, pointer !important;
+  }
+  :is(input:not([type]), input[type="text"], input[type="search"], input[type="password"], input[type="email"], input[type="number"], input[type="tel"], input[type="url"], textarea, [contenteditable="true"]) {
+    --juyuso-cursor-kind: text;
+    cursor: url("cursor-web/text.png") 5 8, text !important;
+  }
+  :is(.pet-avatar-action, .snack-item, [draggable="true"], .cursor-move) {
+    --juyuso-cursor-kind: move;
+    cursor: url("cursor-web/move.png") 32 32, grab !important;
+  }
+  :is(.pet-avatar-action, .snack-item, [draggable="true"], .cursor-move):active {
+    cursor: url("cursor-web/move.png") 32 32, grabbing !important;
+  }
+  .pet-sleeping .pet-avatar-action {
+    --juyuso-cursor-kind: default;
+    cursor: url("cursor-web/default.png") 0 0, default !important;
+  }
+  :is([aria-busy="true"], .cursor-wait) {
+    --juyuso-cursor-kind: wait;
+    cursor: url("cursor-web/wait.png") 0 0, wait !important;
+  }
+  :is(:disabled, [aria-disabled="true"], .cursor-not-allowed) {
+    --juyuso-cursor-kind: not-allowed;
+    cursor: url("cursor-web/not-allowed.png") 0 0, not-allowed !important;
+  }
+  .cursor-nwse-resize { --juyuso-cursor-kind: nwse-resize; cursor: url("cursor-web/nwse-resize.png") 32 32, nwse-resize !important; }
+  .cursor-nesw-resize { --juyuso-cursor-kind: nesw-resize; cursor: url("cursor-web/nesw-resize.png") 32 32, nesw-resize !important; }
+  .cursor-ns-resize { --juyuso-cursor-kind: ns-resize; cursor: url("cursor-web/ns-resize.png") 32 32, ns-resize !important; }
+  .cursor-ew-resize { --juyuso-cursor-kind: ew-resize; cursor: url("cursor-web/ew-resize.png") 32 32, ew-resize !important; }
+  dialog::backdrop { cursor: url("cursor-web/default.png") 0 0, auto; }
+}
+.juyuso-cursor-layer {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 64px;
+  height: 64px;
+  z-index: 2147483647;
+  pointer-events: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+  contain: layout style paint;
+  visibility: hidden;
+}
+.juyuso-cursor-layer img {
+  position: absolute;
+  inset: 0;
+  width: 64px;
+  height: 64px;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  image-rendering: pixelated;
+  pointer-events: none !important;
+}
+.juyuso-cursor-layer img[hidden] { display: none !important; }
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root.juyuso-cursor-active:not(:has(dialog[open])) .juyuso-cursor-layer { visibility: visible; }
+  :root.juyuso-cursor-active:not(:has(dialog[open])),
+  :root.juyuso-cursor-active:not(:has(dialog[open])) * { cursor: none !important; }
+}
