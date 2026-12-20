@@ -68,7 +68,7 @@ function showArt(){
   preview.scrollTop=0;
 }
 function cycleArt(dir){artIndex=(artIndex+dir+dialogIds.length)%dialogIds.length;showArt()}
-const CATCH_ART=[2745,2748,2750,2759,2761,2772,2775,2776,2777,2778,2782,2797,2803,2806,2807,2808,3027,2977,2978,2980,2981,2983,2986,2996,3052,2999,3280,3283];
+const CATCH_ART=[2745,2748,2750,2759,2761,2772,2775,2776,2777,2778,2782,2797,2803,2806,2807,2808,3027,2977,2978,2980,2981,2983,2986,2996,3052,2999,3280,3283,3021,3022,3023,3024,3028];
 const catchPreloads=[];
 function preloadCatchArt(){if(catchPreloads.length)return;for(const id of CATCH_ART){const image=new Image();image.src=img(id,true);catchPreloads.push(image)}}
 function nextCatchArt(r){if(!r.catchDeck?.length){r.catchDeck=shuffled(CATCH_ART);if(r.catchDeck.at(-1)===r.catchPic&&r.catchDeck.length>1)[r.catchDeck[0],r.catchDeck[r.catchDeck.length-1]]=[r.catchDeck.at(-1),r.catchDeck[0]]}r.catchPic=r.catchDeck.pop();return r.catchPic}
