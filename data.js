@@ -156,3 +156,5 @@ window.PLAYER = {
 window.JUYUSO_TAGS = ["#첫사랑","#짝사랑","#쌍방구원","#삼단구원"];
 
 window.YURI_PROMPT = "1girl, younger sister, imouto, skinny, pretty face, blue eyes, catlike eyes, long lash, black hair, long hair, long bangs, 2::bangs over one eye::, black track jacket, sporty jacket, form-fitting clothes, short skirt, kneehigh socks, tsndere, angry, :t, tear, blush, kawaii, cute, -1::cat ears::,";
+
+window.JUHAN_PROMPT = "male, young male, handsome, tall, nonchalant, teasing, charming, beige hair,  beige blonde hair, short hair, straight hair, tousled strands, natural bangs, messy hair, blue eyes, narrow eyes, sharp eyes, sly smile, playful smile, white shirt, collared shirt, blue track jacket, sporty jacket, stylish casual, layered clothes, -2::slick back hair::";
