@@ -26,19 +26,170 @@ function render(){switch(current){case 'home':home();break;case 'characters':cha
 const lines=[['주한이','왔어? 편하게 둘러보고 가.','2751'],['유리','…오빠 말고 나부터 인사해.','2752'],['주한이','농구 한 판 할래?','2742'],['유리','앨범은 소중히 봐 줘.','2741']];
 let lineIndex=0;
 function home(){content.innerHTML=homePetPanel()+'<div class="home-hero"><div class="hero-copy"><div class="label">◆ PRESS START</div><h1>주유소<b>♡</b></h1><p class="subtitle">주한유리소중해 · POCKET WORLD</p><p class="welcome">같은 집, 서로 다른 두 사람.<br>주한이와 유리가 사는 작은 세상에 놀러 와!</p>'+juyusoTags()+'<div class="hero-actions">'+button('게임 시작','','data-go="games"')+button('앨범 보기','secondary','data-go="gallery"')+'</div></div><div><div class="room"><img src="'+img(2746)+'" alt="도트 미니룸에 나란히 서 있는 주한이와 유리"><button class="hotspot h1" data-go="characters" data-character="juhan" aria-label="주한 프로필">♡<span class="hot-label">주한</span></button><button class="hotspot h2" data-go="characters" data-character="yuri" aria-label="유리 프로필">♡<span class="hot-label">유리</span></button><button class="hotspot h3" data-go="story" aria-label="책장, 이야기">▤<span class="hot-label">이야기</span></button><button class="hotspot h4" data-go="gallery" aria-label="액자, 앨범">▧<span class="hot-label">앨범</span></button><button class="hotspot h5" data-go="games" aria-label="별, 미니게임">★<span class="hot-label">미니게임</span></button></div><div class="room-caption">TAP THE ROOM · 방 안을 터치해 봐!</div></div></div><div class="dialogue-strip"><img id="lineImg" src="'+img(lines[lineIndex][2],true)+'" alt=""><p><b id="lineName">'+lines[lineIndex][0]+'</b><span id="lineText">'+lines[lineIndex][1]+'</span></p><button data-action="next-line" aria-label="다음 대사">▶</button></div>';}
-function characters(){content.innerHTML=section('캐릭터 도감','CHARACTER DATA')+'<div class="profile-grid"><article class="profile-panel" id="juhan"><div class="portrait"><img src="'+img(2768)+'" alt="안주한"></div><div class="name-en">AN JUHAN</div><h3>안주한</h3><div class="tags"><span class="tag">체육교사</span><span class="tag">호랑이</span><span class="tag">벽안</span></div><p>더티블론드와 푸른 눈. 농구를 좋아했지만 한때 꿈을 놓았던 사람. 지금은 체육교사로 살아가며 유리와 일상을 함께한다.</p></article><article class="profile-panel yuri" id="yuri"><div class="portrait"><img src="'+img(2769)+'" alt="한유리"></div><div class="name-en">HAN YURI</div><h3>한유리</h3><div class="tags"><span class="tag">대학생</span><span class="tag">흑호</span><span class="tag">쿨데레</span></div><p>한쪽 눈을 덮는 긴 앞머리와 푸른 눈. 까칠하고 무심한 듯하지만 소중한 사람에게는 자기만의 방식으로 마음을 표현한다.</p></article></div><div class="relationship"><img src="'+img(2740,true)+'" alt="나란히 바라보는 두 사람"><div><h3>주한유리소중해♡</h3><p>재혼 가정에서 만난 의붓남매. 유리가 주한을, 주한이 유리를 구원하고, 끝내 서로의 상처를 함께 봉합하는 삼단구원의 이야기.</p>'+juyusoTags()+'</div></div>'+imagePrompts()}
+const CHARACTER_PROFILES=[
+  {
+    "key": "juhan",
+    "en": "AN JUHAN",
+    "name": "안주한",
+    "pic": 2768,
+    "tags": [
+      "29세",
+      "193cm",
+      "고등학교 체육교사",
+      "호랑이"
+    ],
+    "intro": "평생 농구만 바라보다 열여덟 살에 재능의 한계를 마주한 전 히키코모리. 유리 덕분에 다시 세상으로 나왔으며, 지금은 동네 어르신들에게 인기 많은 체육교사이자 유리에게 장난기 넘치는 오빠.",
+    "facts": [
+      [
+        "외모",
+        "베이지빛 더티블론드, 푸른 눈, 가늘고 날렵한 눈매, 서글서글한 인상"
+      ],
+      [
+        "성격",
+        "음기 쾌남 · 불안정형에서 안정형으로. 장난이 많고 유리에게는 늘 져 주는 편."
+      ],
+      [
+        "패션",
+        "흰 셔츠 위에 파란 져지 셋업"
+      ],
+      [
+        "호칭",
+        "우리 애기, 유리야아, 율이"
+      ],
+      [
+        "말투",
+        "오예, 나이스 같은 감탄사. 덩치에 안 맞는 호들갑과 장난기. 욕설은 하지 않음."
+      ],
+      [
+        "취미",
+        "괴식 도전(민트초코 국밥 등), 아재 입맛 맛집 발굴"
+      ]
+    ]
+  },
+  {
+    "key": "yuri",
+    "en": "HAN YURI",
+    "name": "한유리",
+    "pic": 2769,
+    "tags": [
+      "23세",
+      "163cm",
+      "대학생",
+      "전 아이돌 연습생",
+      "흑호"
+    ],
+    "intro": "열두 살에 주한을 구원했던 새 여동생. 평생 꿈꿨던 아이돌 데뷔가 스폰서 요구를 거절한 뒤 취소되었다. 대학에 진학했지만 꿈을 잃고 진로를 찾아 방황한다.",
+    "facts": [
+      [
+        "외모",
+        "긴 흑발, 한쪽 눈을 가리는 앞머리, 푸른 눈, 여린 인상"
+      ],
+      [
+        "성격",
+        "음기 쾌녀 · 츤데레와 쿨데레 사이. 까칠하고 냉소적이지만 장난기가 있으며 속마음을 숨기는 편. 안정형에서 불안정형으로."
+      ],
+      [
+        "패션",
+        "스포티 Y2K, 검정 져지와 치마 셋업"
+      ],
+      [
+        "호칭",
+        "오빠, 바보, 장난스러운 매도"
+      ],
+      [
+        "말투",
+        "나른하고 애살 있으면서도 절묘하게 까칠한 말투"
+      ],
+      [
+        "취미",
+        "주한과 드라이브. 운전면허는 없고 기능시험에도 고전했던 운전치."
+      ]
+    ]
+  }
+];
+function characterCard(p){return '<article class="profile-panel '+(p.key==='yuri'?'yuri':'')+'" id="'+p.key+'"><div class="portrait"><img src="'+img(p.pic)+'" alt="'+p.name+'"></div><div class="name-en">'+p.en+'</div><h3>'+p.name+'</h3><div class="tags">'+p.tags.map(t=>'<span class="tag">'+escapeHTML(t)+'</span>').join('')+'</div><p class="character-intro">'+escapeHTML(p.intro)+'</p><dl class="character-facts">'+p.facts.map(([label,value])=>'<div><dt>'+escapeHTML(label)+'</dt><dd>'+escapeHTML(value)+'</dd></div>').join('')+'</dl></article>'}
+function characters(){content.innerHTML=section('캐릭터 도감','CHARACTER DATA')+'<div class="character-heading"><h3>오빠 좀 도와줘!</h3><span class="label">MAIN STORY</span></div><div class="profile-grid character-grid">'+CHARACTER_PROFILES.map(characterCard).join('')+'</div><div class="relationship"><img src="'+img(2740,true)+'" alt="나란히 바라보는 두 사람"><div><h3>주한유리소중해♡</h3><p>부모님의 재혼으로 만난 의붓남매. 꿈을 잃었던 주한을 유리가, 무대를 잃은 유리를 주한이 일으켜 세우고, 마지막에는 두 사람이 함께 서로의 상처를 봉합하는 삼단구원의 이야기.</p>'+juyusoTags()+'</div></div><div class="character-heading turnover-heading"><h3>턴오버</h3><span class="label">IF · TURNOVER</span></div><div class="profile-grid character-grid turnover-profiles"><article class="profile-panel"><h3>안주한</h3><div class="tags"><span class="tag">25세</span><span class="tag">국가대표 파워포워드</span></div><p>농구를 포기하지 않고 꿈을 이루었으나 결과와 자신의 실력에 대한 불안, 우울과 번아웃으로 힘겨운 삶을 살아간다. 무채색 패션과 검정 져지. 유리는 고등학생 시절 첫사랑이자 재혼으로 다시 만난 의붓동생.</p></article><article class="profile-panel yuri"><h3>한유리</h3><div class="tags"><span class="tag">23세</span><span class="tag">전 아이돌 연습생</span></div><p>스폰서 요구를 거절해 데뷔가 취소되고 꿈을 잃었다. 주한의 이별 통보 후 자기파괴적인 만남을 이어 가다가 부모님의 재혼으로 주한과 가족이 된다. 주한의 경기를 분석해 독려하며 서로에게 과도하게 의존한다.</p></article></div><p class="turnover-caution">턴오버는 꿈의 좌절, 우울, 자기파괴적인 관계와 비극을 다루는 별개의 세계선입니다.</p>'+button('턴오버 이야기 읽기','secondary','data-go="story" data-open-route="turnover"')+imagePrompts()}
 const MAIN_CHAPTERS=[
-['PROLOGUE','두 사람의 처음','농구의 재능에 한계를 느낀 주한은 꿈을 놓고 방 안에 틀어박혔다. 부모의 재혼으로 새 가족이 된 유리가 그런 주한의 세계에 들어온다. 처음 만났을 때 유리는 열두 살, 주한은 열여덟 살이었다.',2740],
-['RESCUE 01 · 유리 → 주한','다시 세상으로','히키코모리 생활을 하던 주한을 방 밖으로 이끈 것은 어린 유리가 오빠에게 시집가겠다고 건넨 순수한 약속이었다. 자신을 필요로 해 주는 누군가의 존재가 주한에게 다시 살아갈 이유가 된다. 주한은 농구선수의 꿈을 내려놓고 자기 삶을 다시 일으켜 세운다.',2753],
-['RESCUE 02 · 주한 → 유리','이제는 내가 너를','시간이 흘러 체육교사가 된 주한과 대학생이 된 유리. 꿈의 좌절과 진로에 대한 불안, 자신의 한계 앞에서 유리가 방황한다. 과거 자신의 모습을 유리에게서 발견한 주한은 이번에는 자신이 유리의 손을 잡아 줄 차례라고 느낀다. 유리가 자신의 가치를 잃지 않고 다시 일어설 수 있도록 곁을 지킨다.',2768],
-['RESCUE 03 · 주한 ↔ 유리','앞으로 나아가는 길','서로를 한 번씩 일으켜 세웠다고 해서 모든 상처가 사라진 것은 아니다. 이제 두 사람은 각자 남아 있던 좌절과 아픔을 함께 마주한다. 일방적으로 구하거나 구원받는 관계를 넘어, 서로의 삶을 지지하며 다시 한 번 서로를 구원한다. 그 끝에서 오래된 상처가 비로소 완전히 봉합된다.',2746],
-['EPILOGUE','평범하고 소중한 내일','꿈의 성취만이 행복을 결정하는 것은 아니다. 체육교사로 자신의 삶을 살아가는 주한과 자신의 길을 찾아가는 유리는 함께 웃을 수 있는 일상을 꾸려 간다. 본편의 기본 방향은 두 사람이 가족을 이루고 딸 안주희와 함께하는 해피엔딩이다.',2805]
+  [
+    "PROLOGUE",
+    "잿빛의 열여덟, 빛나던 열두 살",
+    "평생 농구만 바라보았던 안주한은 열여덟 살에 재능의 벽에 부딪혔다. 부모님의 이혼과 방치까지 겹쳐 등교를 거부하고 방에 틀어박혔다. 아버지의 재혼으로 열두 살 한유리가 새 여동생이 되어 찾아온다.",
+    2740
+  ],
+  [
+    "RESCUE 01 · 유리 → 주한",
+    "다시 세상으로",
+    "언젠가 오빠처럼 멋진 사람에게 시집가겠다고 말하던 어린 유리. 자신을 믿고 바라봐 주는 작은 존재에게 더 이상 부끄러운 모습을 보이고 싶지 않았던 주한은 방 밖으로 나온다. 농구선수의 꿈을 내려놓고 공부해 체대에 진학한 뒤 고등학교 체육교사가 된다.",
+    2753
+  ],
+  [
+    "CHAPTER 02",
+    "사라진 무대",
+    "유리는 아이돌 연습생으로 오랫동안 데뷔를 꿈꿨다. 그러나 스폰서 요구를 거절하자 데뷔가 취소된다. 자신의 의지로 포기한 꿈도, 노력으로 극복할 수 있는 좌절도 아니었다. 대학에 진학했지만 삶의 목표였던 무대를 잃고 진로와 열등감 사이에서 방황한다.",
+    2769
+  ],
+  [
+    "RESCUE 02 · 주한 → 유리",
+    "이제는 내가 너를",
+    "스물셋이 된 유리가 괜찮은 척하며 속으로 무너지는 모습을 본 스물아홉의 주한은 과거의 자신을 떠올린다. 어린 유리가 그를 일으켜 세웠듯, 이제는 주한이 유리의 손을 잡아 줄 차례다. 꿈을 이루지 못했다고 해서 유리의 삶까지 실패한 것은 아니라는 것을 함께 확인해 나간다.",
+    2768
+  ],
+  [
+    "RESCUE 03 · 주한 ↔ 유리",
+    "서로의 상처를 봉합하는 일",
+    "한 번씩 구원했다고 모든 상처가 사라진 것은 아니다. 두 사람은 각자 놓아야 했던 꿈과 아직 남은 미련을 함께 마주하며, 성취와 무관하게 서로를 존중한다. 일방적인 구원을 넘어 서로의 삶을 지지하는 관계가 되어 마침내 세 번째 구원을 완성한다.",
+    2746
+  ],
+  [
+    "EPILOGUE",
+    "평범하고 소중한 내일",
+    "꿈을 이루지 못한 과거와 별개로 두 사람은 각자의 삶을 살아간다. 서로의 행복을 응원하며 가족을 이루고, 딸 안주희와 함께 평범하고 소중한 일상을 꾸리는 해피엔딩이다.",
+    2805
+  ]
 ];
 const TURNOVER_CHAPTERS=[
-['ANOTHER WORLD','농구를 놓지 않았다면','본편과 달리 주한은 농구를 포기하지 않는다. 끝까지 코트를 떠나지 않은 그는 국가대표 파워포워드로 꿈을 이룬다. 같은 두 사람이 서로 다른 선택 앞에서 어떤 삶을 살게 되는지 보여 주는 세계선이다.',2776],
-['CHAPTER 01','꿈을 이룬 사람','원하던 꿈을 이뤘지만 주한의 삶은 점차 농구에 잠식된다. 성과를 증명해야 한다는 압박과 번아웃 속에서, 꿈을 위해 살아가는 일은 자신을 돌보는 일보다 앞서게 된다. 국가대표라는 성취가 곧 마음의 평온을 의미하지는 않는다.',2760],
-['CHAPTER 02','코트 너머의 유리','유리는 주한의 농구를 지켜보고 응원하며, 경기를 분석하고 독려하는 방식으로 그의 곁에 선다. 그러나 본편에서처럼 서로를 일으켜 세우는 관계가 되기보다, 주한의 꿈과 고통에 두 사람의 삶이 함께 얽혀 간다. 서로를 아끼는 마음이 공의존으로 기울며, 본편과는 달리 상처를 봉합하지 못한 채 비극으로 향한다.',2761],
-['CHAPTER 03','서로 다른 결말','본편의 주한은 꿈을 내려놓은 뒤에도 남은 아쉬움을 안고 체육교사로 살아가며 행복을 찾아간다. 턴오버의 주한은 꿈을 이루었음에도 농구에 삶을 빼앗긴다. 어느 직업이나 인생도 성공과 실패로 서열화할 수 없다. 두 갈래의 서사는 성취와 행복이 반드시 같은 방향을 가리키지는 않는다는 것을 보여 준다.',2749]
+  [
+    "PROLOGUE",
+    "코트에서 시작된 첫사랑",
+    "이 세계선에서 안주한과 한유리는 고등학생 시절 처음 만난다. 아직 가족이 아니었던 두 사람은 서로의 첫사랑이 되어 연인으로 지낸다. 주한은 본편과 달리 농구를 끝까지 놓지 않는다.",
+    3055
+  ],
+  [
+    "CHAPTER 01",
+    "끝내 서지 못한 무대",
+    "턴오버의 유리 역시 아이돌 연습생이었다. 오랫동안 꿈꾼 데뷔를 앞두고 스폰서 요구를 거절하면서 데뷔가 취소된다. 평생 바라본 미래가 무너진 유리는 꿈을 잃은 채 방황한다.",
+    2749
+  ],
+  [
+    "CHAPTER 02",
+    "끝내 원하지 않았던 이별",
+    "유리는 주한과 헤어지고 싶지 않았지만, 주한으로부터 이별을 통보받으면서 두 사람의 연애가 끝난다. 이별은 부모님의 재혼보다 먼저 일어난다. 유리는 쉽게 마음을 정리하지 못한다.",
+    3288
+  ],
+  [
+    "CHAPTER 03",
+    "잃어버린 방향",
+    "꿈과 첫사랑을 잃은 유리는 틴더를 통해 자기파괴적인 만남을 이어 가며 살아간다. 자신의 결핍과 상실감을 제대로 마주하지 못한 채 방황하는 시간이다.",
+    3278
+  ],
+  [
+    "CHAPTER 04",
+    "다시 만난, 가족이라는 이름",
+    "부모님의 재혼으로 전 연인이었던 두 사람은 뒤늦게 의붓남매가 된다. 헤어진 첫사랑이 이제는 가족이 되어 다시 삶에 들어온다. 두 사람이 끊어 내지 못한 감정과 미련이 더욱 복잡하게 얽힌다.",
+    3289
+  ],
+  [
+    "CHAPTER 05",
+    "꿈을 이루었지만",
+    "스물다섯의 주한은 국가대표 파워포워드가 되었으나 실력에 대한 불안과 우울, 번아웃에 시달린다. 스물셋의 유리는 그의 경기를 분석하고 독려하면서도 자신의 상처를 돌보지 못한다. 서로에게 의지하지만 서로를 온전히 구하지 못하는 공의존 관계로 기울어 간다.",
+    2997
+  ],
+  [
+    "EPILOGUE",
+    "성취와 행복은 같은 말이 아니다",
+    "본편에서는 꿈을 놓았던 주한과 유리가 서로의 상처를 봉합한다. 턴오버에서는 국가대표가 된 주한조차 행복을 손에 넣지 못하고, 두 사람의 관계는 비극으로 향한다. 어느 직업과 인생도 성공과 실패로 서열화할 수 없으며, 꿈을 이룬 것만으로 행복이 보장되지는 않는다.",
+    3290
+  ]
 ];
 let storyRoute='main',storyIndex=0;
 function storyChapters(){return storyRoute==='turnover'?TURNOVER_CHAPTERS:MAIN_CHAPTERS}
@@ -46,8 +197,8 @@ function story(){
   const chapters=storyChapters(),c=chapters[storyIndex],main=storyRoute==='main';
   content.innerHTML=section('두 사람의 이야기','STORY MODE')+
   '<div class="route-tabs" aria-label="세계선 선택">'+button('본편 · 삼단구원',main?'':'secondary','data-route="main" aria-pressed="'+main+'"')+button('TURNOVER',main?'secondary':'','data-route="turnover" aria-pressed="'+(!main)+'"')+'</div>'+
-  '<div class="route-intro '+(main?'':'turnover-intro')+'"><div class="label">'+(main?'MAIN STORY':'TURNOVER · ANOTHER WORLD')+'</div><h3>'+(main?'서로를 세 번 구원하는 이야기':'꿈을 이루었다면, 행복했을까?')+'</h3><p>'+(main?'한 번은 유리가 주한을, 한 번은 주한이 유리를. 마지막에는 두 사람이 함께 서로를 구원한다.':'농구를 포기한 본편과 꿈을 이룬 턴오버. 같은 두 사람, 서로 다른 삶의 방향.')+'</p>'+(main?'<div class="rescue-map"><span><b>01</b>유리 → 주한</span><span><b>02</b>주한 → 유리</span><span><b>03</b>주한 ↔ 유리</span></div>':'')+'</div>'+
-  '<div class="story-play narrative"><div class="label">'+c[0]+' · '+(storyIndex+1)+' / '+chapters.length+'</div><div class="story-stage"><img src="'+img(c[3],true)+'" alt=""><div><h3>'+c[1]+'</h3><p>'+c[2]+'</p></div></div><div class="choices">'+button('이전','secondary','data-action="story-prev" '+(storyIndex===0?'disabled':''))+(storyIndex===chapters.length-1?(main?button('추억 수집','pink','data-action="story-end"'):button('본편 읽기','pink','data-route="main"')):button('다음','','data-action="story-next"'))+'</div></div>'+
+  '<div class="route-intro '+(main?'':'turnover-intro')+'"><div class="label">'+(main?'MAIN STORY':'TURNOVER · ANOTHER WORLD')+'</div><h3>'+(main?'서로를 세 번 구원하는 이야기':'꿈을 이루었다면, 행복했을까?')+'</h3><p>'+(main?'한 번은 유리가 주한을, 한 번은 주한이 유리를. 마지막에는 두 사람이 함께 서로를 구원한다.':'농구를 포기한 본편과 꿈을 이룬 턴오버. 고등학생 시절 첫사랑이었던 두 사람은 이별 뒤 부모님의 재혼으로 가족이 된다. 꿈의 성취와 행복을 대비하는 비극적 세계선.')+'</p>'+(main?'<div class="rescue-map"><span><b>01</b>유리 → 주한</span><span><b>02</b>주한 → 유리</span><span><b>03</b>주한 ↔ 유리</span></div>':'')+'</div>'+
+  '<div class="story-play narrative"><div class="label">'+c[0]+' · '+(storyIndex+1)+' / '+chapters.length+'</div><div class="story-stage"><img src="'+img(c[3],true)+'" alt=""><div><h3>'+c[1]+'</h3><p>'+c[2]+'</p></div></div>'+(!main&&storyIndex===chapters.length-1?'<details class="story-spoiler"><summary>결말 스포일러 열기</summary><p>겨울 바다를 보러 가던 길에 교통사고로 유리가 사망하고, 주한은 이후 실종된다.</p></details>':'')+'<div class="choices">'+button('이전','secondary','data-action="story-prev" '+(storyIndex===0?'disabled':''))+(storyIndex===chapters.length-1?(main?button('추억 수집','pink','data-action="story-end"'):button('본편 읽기','pink','data-route="main"')):button('다음','','data-action="story-next"'))+'</div></div>'+
   '<div class="story-index"><h3>CHAPTER SELECT</h3>'+chapters.map((ch,i)=>'<button class="story-index-row '+(i===storyIndex?'active':'')+'" data-chapter="'+i+'" aria-current="'+(i===storyIndex?'step':'false')+'"><img loading="lazy" src="'+img(ch[3],true)+'" alt=""><span><small>'+ch[0]+'</small><b>'+ch[1]+'</b></span><span aria-hidden="true">▶</span></button>').join('')+'</div>';
 }
 function filteredArts(){return art.filter(a=>(category==='전체'||a.category===category)&&(!onlyCollected||collected.has(a.id))&&(!query||[a.title,a.category,String(a.id),a.artist].join(' ').toLowerCase().includes(query.toLowerCase())))}
@@ -474,7 +625,7 @@ function setPower(on,play=true){powered=on;$('.device').classList.toggle('off',!
 function setSound(){soundOn=!soundOn;write('sound',soundOn);$('#sound').setAttribute('aria-pressed',String(soundOn));$('#sound span').textContent=soundOn?'ON':'OFF';beep()}
 function navDirection(dir){if(!powered)return;selected=(selected+dir+nav.length)%nav.length;$$('.nav-item').forEach((b,i)=>b.classList.toggle('keyboard',i===selected));beep()}
 function action(act){switch(act){case'copy-yuri-prompt':copyCharacterPrompt('yuri');break;case'copy-juhan-prompt':copyCharacterPrompt('juhan');break;case'next-line':lineIndex=(lineIndex+1)%lines.length;$('#lineImg').src=img(lines[lineIndex][2],true);$('#lineName').textContent=lines[lineIndex][0];$('#lineText').textContent=lines[lineIndex][1];break;case'story-prev':storyIndex=Math.max(0,storyIndex-1);story();break;case'story-next':storyIndex=Math.min(storyChapters().length-1,storyIndex+1);story();break;case'story-end':collect(2805);openArt(2805);break;case'draw':if(current!=='games')go('games');startGame('draw');break;case'toggle-collected':onlyCollected=!onlyCollected;page=0;gallery();break;case'prev-page':page--;renderGalleryList();break;case'next-page':page++;renderGalleryList();break;case'game-menu':stopGame();game='menu';games();break;case'pet-reward':claimGrowthReward();break;case'pet-clean':petCareAction('clean');break;case'pet-sleep':petCareAction('sleep');break;case'shoot':shoot();break}}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.homePet&&PET_IDS.includes(d.homePet)){petCharacter=d.homePet;go('games');startGame('pet');return}if(d.go){go(d.go);if(d.character)document.getElementById(d.character)?.scrollIntoView({block:'nearest',behavior:'smooth'});return}if(d.action){action(d.action);return}if(d.route){storyRoute=d.route==='turnover'?'turnover':'main';storyIndex=0;story();return}if(d.chapter!==undefined){storyIndex=Math.max(0,Math.min(storyChapters().length-1,Number(d.chapter)));story();content.focus({preventScroll:true});return}if(d.arcStart){beginArcade(d.arcStart);return}if(d.arc!==undefined){arcadeTap(d.arc);return}if(d.category){category=d.category;page=0;gallery();return}if(d.drawCount){drawBatch(Number(d.drawCount));return}if(d.drawArt){openArt(Number(d.drawArt),drawResultIds);return}if(d.art){openArt(Number(d.art),filteredArts().map(a=>a.id));return}if(d.game){startGame(d.game);return}if(d.pet){petCharacter=d.pet;pet();return}if(d.direction){navDirection(Number(d.direction));return}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.homePet&&PET_IDS.includes(d.homePet)){petCharacter=d.homePet;go('games');startGame('pet');return}if(d.go){if(d.go==='story'&&d.openRoute==='turnover'){storyRoute='turnover';storyIndex=0}go(d.go);if(d.character)document.getElementById(d.character)?.scrollIntoView({block:'nearest',behavior:'smooth'});return}if(d.action){action(d.action);return}if(d.route){storyRoute=d.route==='turnover'?'turnover':'main';storyIndex=0;story();return}if(d.chapter!==undefined){storyIndex=Math.max(0,Math.min(storyChapters().length-1,Number(d.chapter)));story();content.focus({preventScroll:true});return}if(d.arcStart){beginArcade(d.arcStart);return}if(d.arc!==undefined){arcadeTap(d.arc);return}if(d.category){category=d.category;page=0;gallery();return}if(d.drawCount){drawBatch(Number(d.drawCount));return}if(d.drawArt){openArt(Number(d.drawArt),drawResultIds);return}if(d.art){openArt(Number(d.art),filteredArts().map(a=>a.id));return}if(d.game){startGame(d.game);return}if(d.pet){petCharacter=d.pet;pet();return}if(d.direction){navDirection(Number(d.direction));return}});
 function toggleMusic(){
   const panel=$('#bgmPanel'),toggle=$('#bgmToggle');
   if(!panel.hidden){panel.hidden=true;toggle.setAttribute('aria-expanded','false');return}
