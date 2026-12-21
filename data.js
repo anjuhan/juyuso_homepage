@@ -106,8 +106,8 @@ window.ART = [
 ].map(([id,title,category,artist='',pages])=>({id,title,category,artist,...(pages?{pages}:{})}));
 window.PLAYER = {
   "name": "펭윙",
-  "handle": "@pengwing486953",
-  "links": "https://x.com/pengwing486953",
+  "handle": "@pengwingjuhan",
+  "links": "https://x.com/pengwingjuhan",
   "tags": [
     "#성인",
     "#드림",
